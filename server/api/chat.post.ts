@@ -149,8 +149,13 @@ const ehIntencaoReembolso = (mensagem: string) =>
     mensagem,
   )
 
-const detectarProdutoNoTexto = (textoNormalizado: string, produto: ProdutoCatalogo) => {
-  return produto.aliases.some((alias) => textoNormalizado.includes(normalizarTexto(alias)))
+const detectarProdutoNoTexto = (
+  textoNormalizado: string,
+  produto: ProdutoCatalogo,
+) => {
+  return produto.aliases.some((alias) =>
+    textoNormalizado.includes(normalizarTexto(alias)),
+  )
 }
 
 const extrairQuantidade = (textoNormalizado: string, aliases: string[]) => {
@@ -218,7 +223,11 @@ const montarOrcamento = (mensagem: string) => {
 const responderFaqPadrao = (mensagem: string) => {
   const texto = normalizarTexto(mensagem)
 
-  if (/(reembolso|estorno|devolucao|devolução|troca|arrependimento|cancelar)/.test(texto)) {
+  if (
+    /(reembolso|estorno|devolucao|devolução|troca|arrependimento|cancelar)/.test(
+      texto,
+    )
+  ) {
     return {
       resposta:
         'Reembolso: solicite em ate 7 dias corridos do recebimento. Estorno ocorre em 5 a 10 dias uteis, conforme meio de pagamento.',
@@ -285,10 +294,12 @@ NÃO forneça orientações médicas. Se o cliente perguntar sobre medicamentos 
     }
 
     if (ehIntencaoReembolso(mensagem)) {
-      return responderFaqPadrao(mensagem) || {
-        resposta:
-          'Para reembolso, informe o numero do pedido e o motivo. Eu te guio no processo.',
-      }
+      return (
+        responderFaqPadrao(mensagem) || {
+          resposta:
+            'Para reembolso, informe o numero do pedido e o motivo. Eu te guio no processo.',
+        }
+      )
     }
 
     const respostaFaq = responderFaqPadrao(mensagem)
@@ -302,7 +313,8 @@ NÃO forneça orientações médicas. Se o cliente perguntar sobre medicamentos 
 
       if (!idPedido && !usuarioIdNumerico) {
         return {
-          resposta: 'Para rastrear, informe o numero do pedido. Ex: "pedido #123".',
+          resposta:
+            'Para rastrear, informe o numero do pedido. Ex: "pedido #123".',
         }
       }
 
