@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  senha        String
+  telefone     String?
+  dataCadastro DateTime     @default(now())
+  pedidos      Pedido[]
+  avaliacoes   Avaliacao[]
+}
+
+model Pedido {
+  id                 Int          @id @default(autoincrement())
+  usuarioId          Int
+  usuario            Usuario      @relation(fields: [usuarioId], references: [id])
+  status             String       @default("confirmado")
+  clienteNome        String
+  clienteEmail       String
+  clienteTelefone    String?
+  clienteCep         String?
+  clienteEndereco    String?
+  clienteNumero      String?
+  clienteComplemento String?
+  clienteBairro      String?
+  clienteCidade      String?
+  clienteEstado      String?
+  pagamento          String?
+  subtotal           Float
+  frete              Float        @default(15)
+  desconto           Float        @default(0)
+  total              Float
+  dataCompra         DateTime     @default(now())
+  itens              ItemPedido[]
+}
+
+model ItemPedido {
+  id         Int    @id @default(autoincrement())
+  pedidoId   Int
+  pedido     Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produtoId  Int
+  nome       String
+  preco      Float
+  quantidade Int
+}
+
+model Avaliacao {
+  id         Int      @id @default(autoincrement())
+  produtoId  Int
+  usuarioId  Int
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id])
+  nomeUsuario String
+  rating     Float
+  titulo     String?
+  comentario String?
+  data       DateTime @default(now())
+}
