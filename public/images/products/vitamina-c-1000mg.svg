@@ -1,0 +1,14 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="640" rx="64" fill="#FFF9ED"/>
+  <ellipse cx="322" cy="541" rx="186" ry="28" fill="#F0E2BF"/>
+  <rect x="222" y="104" width="196" height="396" rx="42" fill="#FFFDF8" stroke="#E8D9B4" stroke-width="8"/>
+  <rect x="252" y="78" width="136" height="54" rx="24" fill="#F4C95D"/>
+  <rect x="246" y="160" width="148" height="74" rx="20" fill="#EFAF2E"/>
+  <rect x="248" y="258" width="144" height="140" rx="24" fill="#FFF2CC"/>
+  <rect x="266" y="424" width="110" height="18" rx="9" fill="#E5D5A7"/>
+  <circle cx="320" cy="326" r="44" fill="#F6B93B"/>
+  <path d="M320 294C337.673 294 352 308.327 352 326C352 343.673 337.673 358 320 358C302.327 358 288 343.673 288 326C288 308.327 302.327 294 320 294Z" stroke="white" stroke-width="12"/>
+  <text x="270" y="208" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">VITAMINA C</text>
+  <text x="270" y="328" fill="#9F6B09" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">1000 mg</text>
+  <text x="258" y="370" fill="#B88413" font-family="Arial, Helvetica, sans-serif" font-size="20">suplemento diário</text>
+</svg>

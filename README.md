@@ -128,6 +128,18 @@ Crie ou ajuste o arquivo `.env` com:
 ```bash
 DATABASE_URL="postgresql://usuario:senha@localhost:5432/farmacia_pi"
 GEMINI_API_KEY="sua-chave-do-google-ai-studio"
+APP_BASE_URL="http://localhost:3000"
+
+# SMTP (opcional para emails de confirmação e status)
+SMTP_HOST="smtp.seuprovedor.com"
+SMTP_PORT="587"
+SMTP_USER="seu-usuario-smtp"
+SMTP_PASS="sua-senha-smtp"
+SMTP_FROM="Pills Paradise <no-reply@seudominio.com>"
+
+# Alternativa quando SMTP estiver bloqueado (recomendado)
+RESEND_API_KEY="re_xxxxxxxxxxxxxxxxx"
+RESEND_FROM="Pills Paradise <onboarding@resend.dev>"
 ```
 
 Você pode gerar a chave da Gemini em `https://aistudio.google.com/apikey`.

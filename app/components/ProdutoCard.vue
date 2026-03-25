@@ -3,13 +3,15 @@
     @click="irParaProduto(produto.id)"
     class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:scale-105 h-full flex flex-col"
   >
-    <!-- Imagem/Ícone -->
     <div
-      class="bg-gradient-to-br from-pastel-100 to-pastel-200 h-40 flex items-center justify-center text-6xl relative overflow-hidden"
+      class="bg-gradient-to-br from-slate-50 via-white to-pastel-100 h-48 flex items-center justify-center relative overflow-hidden p-6"
     >
-      <span class="group-hover:scale-110 transition-transform duration-300">
-        {{ produto.imagem }}
-      </span>
+      <img
+        :src="imagemProduto"
+        :alt="produto.nome"
+        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+        @error="onImageError"
+      />
       <div
         v-if="produto.estoque < 10"
         class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full"
@@ -57,13 +59,16 @@
           <span class="text-2xl font-bold text-pastel-600">
             {{ formatarMoeda(produto.preco) }}
           </span>
+          <p class="text-xs text-pastel-500">
+            Frete {{ formatarMoeda(produto.frete) }}
+          </p>
         </div>
         <button
           v-if="produto.estoque > 0"
           @click.stop="adicionarAoCarrinho(produto)"
           class="bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center gap-2 w-fit"
         >
-          ➕
+          <Icon name="plus" size="18" />
           <span class="hidden sm:inline">Adicionar</span>
         </button>
         <button
@@ -82,6 +87,10 @@
 import { useCarrinho } from '~/composables/useCarrinho'
 import { useAvaliacoes } from '~/composables/useAvaliacoes'
 import { formatarMoeda } from '~/utils/formatters'
+import {
+  getDefaultProductImage,
+  resolveProductImage,
+} from '~/utils/produtoImagem'
 
 const props = defineProps<{
   produto: any
@@ -100,6 +109,14 @@ const totalAvaliacoesExibidas = computed(() => {
   const totalReal = totalAvaliacoes(props.produto.id)
   return totalReal > 0 ? totalReal : props.produto.recomendacoes
 })
+
+const imagemProduto = computed(() => resolveProductImage(props.produto))
+
+const onImageError = (event: Event) => {
+  const target = event.target as HTMLImageElement | null
+  if (!target) return
+  target.src = getDefaultProductImage()
+}
 
 const irParaProduto = (id: number) => {
   router.push(`/produto/${id}`)

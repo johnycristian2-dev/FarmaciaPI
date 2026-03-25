@@ -5,5 +5,6 @@
       <slot />
     </main>
     <Footer />
+    <ChatSuporte />
   </div>
 </template>

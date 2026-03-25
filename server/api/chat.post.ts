@@ -4,6 +4,7 @@ interface ProdutoCatalogo {
   id: number
   nome: string
   preco: number
+  frete: number
   estoque: number
   aliases: string[]
 }
@@ -13,6 +14,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 1,
     nome: 'Paracetamol 500mg',
     preco: 12.5,
+    frete: 4.5,
     estoque: 45,
     aliases: ['paracetamol', 'paracetamol 500mg'],
   },
@@ -20,6 +22,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 2,
     nome: 'Dipirona 500mg',
     preco: 8.9,
+    frete: 4,
     estoque: 60,
     aliases: ['dipirona', 'dipirona 500mg'],
   },
@@ -27,6 +30,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 3,
     nome: 'Vitamina C 1000mg',
     preco: 22,
+    frete: 5.5,
     estoque: 38,
     aliases: ['vitamina c', 'vitamina c 1000mg'],
   },
@@ -34,6 +38,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 4,
     nome: 'Omeprazol 20mg',
     preco: 15.75,
+    frete: 4.8,
     estoque: 52,
     aliases: ['omeprazol', 'omeprazol 20mg'],
   },
@@ -41,6 +46,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 5,
     nome: 'Antialergico Loratadina',
     preco: 18.5,
+    frete: 5,
     estoque: 41,
     aliases: ['loratadina', 'antialergico', 'antialergico loratadina'],
   },
@@ -48,6 +54,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 6,
     nome: 'Complexo B',
     preco: 24.9,
+    frete: 6,
     estoque: 35,
     aliases: ['complexo b'],
   },
@@ -55,6 +62,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 7,
     nome: 'Ibuprofeno 400mg',
     preco: 16.8,
+    frete: 4.7,
     estoque: 50,
     aliases: ['ibuprofeno', 'ibuprofeno 400mg'],
   },
@@ -62,6 +70,7 @@ const CATALOGO_PRODUTOS: ProdutoCatalogo[] = [
     id: 8,
     nome: 'Soro Fisiologico',
     preco: 9.9,
+    frete: 3.5,
     estoque: 72,
     aliases: ['soro', 'soro fisiologico'],
   },
@@ -192,22 +201,24 @@ const montarOrcamento = (mensagem: string) => {
   const itens = produtosDetectados.map((produto) => {
     const quantidade = extrairQuantidade(textoNormalizado, produto.aliases)
     const subtotalItem = quantidade * produto.preco
+    const freteItem = quantidade * produto.frete
 
     return {
       ...produto,
       quantidade,
       subtotalItem,
+      freteItem,
     }
   })
 
   const subtotal = itens.reduce((acc, item) => acc + item.subtotalItem, 0)
-  const frete = subtotal >= 100 ? 0 : 15
+  const frete = itens.reduce((acc, item) => acc + item.freteItem, 0)
   const total = subtotal + frete
 
   const resumoItens = itens
     .map(
       (item) =>
-        `${item.quantidade}x ${item.nome} (${formatarMoeda(item.subtotalItem)})`,
+        `${item.quantidade}x ${item.nome} (${formatarMoeda(item.subtotalItem)} + frete ${formatarMoeda(item.freteItem)})`,
     )
     .join('; ')
 
@@ -237,7 +248,7 @@ const responderFaqPadrao = (mensagem: string) => {
   if (/(frete|entrega|prazo)/.test(texto)) {
     return {
       resposta:
-        'Entrega em ate 24h. Frete padrao de R$ 15, com frete gratis para pedidos acima de R$ 100.',
+        'Entrega em ate 24h. O frete e calculado por produto, conforme os itens e as quantidades do pedido.',
     }
   }
 

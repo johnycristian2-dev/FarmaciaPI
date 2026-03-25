@@ -1,49 +1,39 @@
 <template>
-  <div
-    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-pastel-100 to-pastel-300 py-12 px-4"
-  >
+  <div class="min-h-screen flex items-center justify-center py-12 px-4">
     <div class="w-full max-w-md">
-      <!-- Card -->
-      <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <!-- Header -->
-        <div
-          class="bg-gradient-to-r from-pastel-500 to-pastel-600 p-8 text-center"
-        >
-          <div class="text-5xl mb-4">💊</div>
-          <h1 class="text-3xl font-bold text-white">Pills Paradise</h1>
-          <p class="text-pastel-100 mt-2">Bem-vindo de volta!</p>
+      <div class="pp-surface rounded-3xl overflow-hidden shadow-2xl">
+        <div class="bg-gradient-to-r from-[#0f2d4a] to-[#1f7ae0] p-8 text-center text-white">
+          <div class="text-5xl mb-3">💊</div>
+          <h1 class="text-3xl font-bold">Pills Paradise</h1>
+          <p class="text-[#d2e8ff] mt-2">Acesse sua conta com segurança</p>
         </div>
 
-        <!-- Conteúdo -->
         <div class="p-8">
+          <div class="mb-5 p-3 rounded-xl border border-[#d9e7f3] bg-[#f6fbff] text-[#36506a] text-sm">
+            Conexão segura e acompanhamento de pedidos em tempo real.
+          </div>
+
           <form @submit.prevent="login" class="space-y-4">
-            <!-- Email -->
             <div>
-              <label class="block text-pastel-800 font-semibold mb-2"
-                >Email</label
-              >
+              <label class="block text-[#36506a] font-semibold mb-2">Email</label>
               <input
                 v-model="formulario.email"
                 type="email"
                 placeholder="seu@email.com"
-                class="w-full px-4 py-2 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition bg-pastel-50"
+                class="w-full px-4 py-3 border border-[#d9e7f3] rounded-xl pp-ring-focus transition bg-[#f6fbff] text-[#12263a]"
               />
             </div>
 
-            <!-- Senha -->
             <div>
-              <label class="block text-pastel-800 font-semibold mb-2"
-                >Senha</label
-              >
+              <label class="block text-[#36506a] font-semibold mb-2">Senha</label>
               <input
                 v-model="formulario.senha"
                 type="password"
                 placeholder="Sua senha"
-                class="w-full px-4 py-2 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition bg-pastel-50"
+                class="w-full px-4 py-3 border border-[#d9e7f3] rounded-xl pp-ring-focus transition bg-[#f6fbff] text-[#12263a]"
               />
             </div>
 
-            <!-- Lembrar -->
             <div class="flex items-center justify-between">
               <label class="flex items-center gap-2">
                 <input
@@ -51,50 +41,46 @@
                   type="checkbox"
                   class="w-4 h-4"
                 />
-                <span class="text-pastel-700 text-sm">Lembrar de mim</span>
+                <span class="text-[#5d738b] text-sm">Lembrar de mim</span>
               </label>
               <a
                 href="#"
-                class="text-pastel-600 hover:underline text-sm font-semibold"
+                class="text-[#1f7ae0] hover:underline text-sm font-semibold"
               >
                 Esqueci a senha
               </a>
             </div>
 
-            <!-- Mensagem de Erro -->
             <div
               v-if="mensagemErro"
-              class="bg-red-100 border-2 border-red-300 text-red-700 px-4 py-3 rounded-lg"
+              class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl"
             >
               {{ mensagemErro }}
             </div>
 
-            <!-- Botão Submit -->
             <button
               type="submit"
               :disabled="carregando"
-              class="w-full bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 disabled:opacity-50 text-white font-bold py-3 rounded-lg transition transform hover:scale-105"
+              class="w-full bg-[#1f7ae0] hover:bg-[#125fba] disabled:opacity-50 text-white font-bold py-3 rounded-xl transition"
             >
               {{ carregando ? 'Entrando...' : 'Fazer Login' }}
             </button>
           </form>
 
-          <!-- Divider -->
           <div class="relative my-6">
             <div class="absolute inset-0 flex items-center">
-              <div class="w-full border-t border-pastel-300"></div>
+              <div class="w-full border-t border-[#d9e7f3]"></div>
             </div>
             <div class="relative flex justify-center text-sm">
-              <span class="px-2 bg-white text-pastel-600">ou</span>
+              <span class="px-2 bg-white text-[#7d93a9]">ou</span>
             </div>
           </div>
 
-          <!-- Link para Cadastro -->
-          <p class="text-center text-pastel-700">
+          <p class="text-center text-[#5d738b]">
             Não tem conta?
             <NuxtLink
               to="/cadastro"
-              class="text-pastel-600 font-bold hover:underline"
+              class="text-[#1f7ae0] font-bold hover:underline"
             >
               Cadastre-se
             </NuxtLink>
@@ -102,15 +88,12 @@
         </div>
       </div>
 
-      <!-- Demo Info -->
-      <div
-        class="mt-6 bg-pastel-100 rounded-lg p-4 text-center text-sm text-pastel-800"
-      >
-        <p class="font-semibold mb-2">🧪 Dados de Teste:</p>
+      <div class="mt-6 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl p-4 text-center text-sm text-[#36506a]">
+        <p class="font-semibold mb-2">Acesso de gerente:</p>
         <p>
-          Email: <code class="bg-white px-2 py-1 rounded">teste@email.com</code>
+          Email: johnycristian2@gmail.com
         </p>
-        <p>Senha: <code class="bg-white px-2 py-1 rounded">123456</code></p>
+        <p>Senha: 123johny</p>
       </div>
     </div>
   </div>
@@ -123,8 +106,8 @@ const router = useRouter()
 const { login: loginUsuario } = useAuth()
 
 const formulario = ref({
-  email: 'teste@email.com',
-  senha: '123456',
+  email: '',
+  senha: '',
   lembrar: false,
 })
 
@@ -137,30 +120,11 @@ const login = async () => {
 
   try {
     await loginUsuario(formulario.value.email, formulario.value.senha)
-    await router.push('/')
+    await router.push('/perfil')
   } catch (error: any) {
     mensagemErro.value = error.message || 'Erro ao fazer login'
   } finally {
     carregando.value = false
   }
 }
-
-onMounted(async () => {
-  // Criar usuário de teste se não existir
-  try {
-    await loginUsuario('teste@email.com', '123456')
-    // se não jogar erro, já existe — faç logout silencioso
-    const { logout } = useAuth()
-    logout()
-  } catch {
-    try {
-      const { registrar } = useAuth()
-      await registrar('Usuário Teste', 'teste@email.com', '123456')
-      const { logout } = useAuth()
-      logout()
-    } catch {
-      // já existe no banco
-    }
-  }
-})
 </script>

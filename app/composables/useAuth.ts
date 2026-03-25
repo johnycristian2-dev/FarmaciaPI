@@ -7,6 +7,12 @@ export const useAuth = () => {
     return null
   })
   const estaAutenticado = computed(() => !!usuario.value)
+  const isGerente = computed(
+    () =>
+      !!usuario.value &&
+      usuario.value.email === 'johnycristian2@gmail.com' &&
+      (usuario.value.role === 'GERENTE' || !usuario.value.role),
+  )
 
   const salvarSessao = (user: any) => {
     usuario.value = user
@@ -49,12 +55,32 @@ export const useAuth = () => {
       localStorage.setItem('usuario_sessao', JSON.stringify(usuario.value))
   }
 
+  const authHeaders = computed(() => {
+    if (!usuario.value?.email) return {}
+    return {
+      'x-user-email': usuario.value.email,
+    }
+  })
+
+  if (import.meta.client && !usuario.value) {
+    const salvo = localStorage.getItem('usuario_sessao')
+    if (salvo) {
+      try {
+        usuario.value = JSON.parse(salvo)
+      } catch {
+        localStorage.removeItem('usuario_sessao')
+      }
+    }
+  }
+
   return {
     usuario: readonly(usuario),
     estaAutenticado,
+    isGerente,
     registrar,
     login,
     logout,
     atualizarPerfil,
+    authHeaders,
   }
 }

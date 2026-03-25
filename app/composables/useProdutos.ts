@@ -1,3 +1,5 @@
+import { resolveProductImage } from '~/utils/produtoImagem'
+
 export const useProdutos = () => {
   const normalizarTexto = (texto: string) =>
     texto
@@ -5,13 +7,15 @@ export const useProdutos = () => {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
 
-  const produtos = ref([
+  const produtos = useState<any[]>('produtos_catalogo', () => [
     {
       id: 1,
       nome: 'Paracetamol 500mg',
       descricao: 'Analgésico e antitérmico eficaz',
       preco: 12.5,
-      imagem: '🔵',
+      frete: 4.5,
+      vendas: 730,
+      imagem: resolveProductImage({ nome: 'Paracetamol 500mg' }),
       categoria: 'Analgésicos',
       estoque: 45,
       rating: 4.5,
@@ -22,7 +26,9 @@ export const useProdutos = () => {
       nome: 'Dipirona 500mg',
       descricao: 'Eficiente contra dores e febre',
       preco: 8.9,
-      imagem: '💊',
+      frete: 4,
+      vendas: 1280,
+      imagem: resolveProductImage({ nome: 'Dipirona 500mg' }),
       categoria: 'Analgésicos',
       estoque: 60,
       rating: 4.8,
@@ -33,7 +39,9 @@ export const useProdutos = () => {
       nome: 'Vitamina C 1000mg',
       descricao: 'Reforça o sistema imunológico',
       preco: 22.0,
-      imagem: '🟡',
+      frete: 5.5,
+      vendas: 890,
+      imagem: resolveProductImage({ nome: 'Vitamina C 1000mg' }),
       categoria: 'Vitaminas',
       estoque: 38,
       rating: 4.6,
@@ -44,7 +52,9 @@ export const useProdutos = () => {
       nome: 'Omeprazol 20mg',
       descricao: 'Para proteção do estômago',
       preco: 15.75,
-      imagem: '🟢',
+      frete: 4.8,
+      vendas: 640,
+      imagem: resolveProductImage({ nome: 'Omeprazol 20mg' }),
       categoria: 'Estômago',
       estoque: 52,
       rating: 4.7,
@@ -55,7 +65,9 @@ export const useProdutos = () => {
       nome: 'Antialérgico Loratadina',
       descricao: 'Alívio rápido de alergias',
       preco: 18.5,
-      imagem: '🩹',
+      frete: 5,
+      vendas: 510,
+      imagem: resolveProductImage({ nome: 'Antialérgico Loratadina' }),
       categoria: 'Alergias',
       estoque: 41,
       rating: 4.4,
@@ -66,7 +78,9 @@ export const useProdutos = () => {
       nome: 'Complexo B',
       descricao: 'Energia e vitalidade',
       preco: 24.9,
-      imagem: '🔴',
+      frete: 6,
+      vendas: 420,
+      imagem: resolveProductImage({ nome: 'Complexo B' }),
       categoria: 'Vitaminas',
       estoque: 35,
       rating: 4.9,
@@ -77,7 +91,9 @@ export const useProdutos = () => {
       nome: 'Ibuprofeno 400mg',
       descricao: 'Anti-inflamatório potente',
       preco: 16.8,
-      imagem: '⚪',
+      frete: 4.7,
+      vendas: 970,
+      imagem: resolveProductImage({ nome: 'Ibuprofeno 400mg' }),
       categoria: 'Anti-inflamatórios',
       estoque: 50,
       rating: 4.7,
@@ -88,13 +104,55 @@ export const useProdutos = () => {
       nome: 'Soro Fisiológico',
       descricao: 'Limpeza suave das vias nasais',
       preco: 9.9,
-      imagem: '💧',
+      frete: 3.5,
+      vendas: 1540,
+      imagem: resolveProductImage({ nome: 'Soro Fisiológico' }),
       categoria: 'Higiene',
       estoque: 72,
       rating: 4.8,
       recomendacoes: 421,
     },
   ])
+
+  const carregandoProdutos = useState<boolean>(
+    'produtos_carregando',
+    () => false,
+  )
+  const produtosCarregados = useState<boolean>(
+    'produtos_carregados',
+    () => false,
+  )
+
+  const carregarProdutos = async (opcoes?: {
+    includeInactive?: boolean
+    headers?: Record<string, string>
+    force?: boolean
+  }) => {
+    if (carregandoProdutos.value) return
+    if (
+      produtosCarregados.value &&
+      !opcoes?.force &&
+      !opcoes?.includeInactive
+    ) {
+      return
+    }
+
+    carregandoProdutos.value = true
+    try {
+      const query = opcoes?.includeInactive ? '?includeInactive=1' : ''
+      const lista = await $fetch<any[]>(`/api/produtos${query}`, {
+        headers: opcoes?.headers,
+      })
+      produtos.value = lista
+      if (!opcoes?.includeInactive) {
+        produtosCarregados.value = true
+      }
+    } catch (error) {
+      console.warn('Nao foi possivel carregar produtos da API:', error)
+    } finally {
+      carregandoProdutos.value = false
+    }
+  }
 
   const getProdutoById = (id: number) => {
     return produtos.value.find((p) => p.id === id)
@@ -119,11 +177,52 @@ export const useProdutos = () => {
     )
   }
 
+  const criarProduto = async (
+    dados: Record<string, any>,
+    headers: Record<string, string>,
+  ) => {
+    await $fetch('/api/produtos', {
+      method: 'POST',
+      headers,
+      body: dados,
+    })
+    await carregarProdutos({ includeInactive: true, headers, force: true })
+  }
+
+  const atualizarProduto = async (
+    id: number,
+    dados: Record<string, any>,
+    headers: Record<string, string>,
+  ) => {
+    await $fetch(`/api/produtos/${id}`, {
+      method: 'PATCH',
+      headers,
+      body: dados,
+    })
+    await carregarProdutos({ includeInactive: true, headers, force: true })
+  }
+
+  const inativarProduto = async (
+    id: number,
+    headers: Record<string, string>,
+  ) => {
+    await $fetch(`/api/produtos/${id}`, {
+      method: 'DELETE',
+      headers,
+    })
+    await carregarProdutos({ includeInactive: true, headers, force: true })
+  }
+
   return {
     produtos: readonly(produtos),
+    carregarProdutos,
+    carregandoProdutos: readonly(carregandoProdutos),
     getProdutoById,
     getProdutosPorCategoria,
     getCategorias,
     buscarProdutos,
+    criarProduto,
+    atualizarProduto,
+    inativarProduto,
   }
 }

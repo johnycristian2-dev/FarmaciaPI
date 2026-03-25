@@ -186,6 +186,35 @@
               </button>
             </div>
 
+            <!-- Atualização de status -->
+            <div
+              v-if="isGerente"
+              class="mt-3 bg-pastel-50 p-3 rounded-lg border border-pastel-200"
+            >
+              <p class="text-xs text-pastel-700 mb-2 font-semibold">
+                Atualizar status do pedido
+              </p>
+              <div class="flex gap-2">
+                <select
+                  v-model="statusDraft[pedido.id]"
+                  class="flex-1 px-3 py-2 rounded-lg border border-pastel-300 text-sm text-pastel-900 bg-white"
+                >
+                  <option value="confirmado">Confirmado</option>
+                  <option value="processando">Processando</option>
+                  <option value="enviado">Enviado</option>
+                  <option value="entregue">Entregue</option>
+                  <option value="cancelado">Cancelado</option>
+                </select>
+                <button
+                  @click="atualizarStatusPedido(pedido.id)"
+                  :disabled="statusAtualizando[pedido.id]"
+                  class="px-3 py-2 rounded-lg text-sm font-semibold bg-pastel-600 hover:bg-pastel-700 disabled:opacity-50 text-white transition"
+                >
+                  {{ statusAtualizando[pedido.id] ? '...' : 'Salvar' }}
+                </button>
+              </div>
+            </div>
+
             <!-- Rastreamento -->
             <div
               v-if="
@@ -242,9 +271,12 @@ import { useAuth } from '~/composables/useAuth'
 import { formatarMoeda, formatarData } from '~/utils/formatters'
 
 const { usuario } = useAuth()
+const { isGerente, authHeaders } = useAuth()
 const mostraRastreamento = ref<number | null>(null)
 const pedidosUsuario = ref<any[]>([])
 const carregando = ref(false)
+const statusDraft = ref<Record<number, string>>({})
+const statusAtualizando = ref<Record<number, boolean>>({})
 
 const carregarPedidos = async () => {
   if (!usuario.value?.id) return
@@ -252,6 +284,13 @@ const carregarPedidos = async () => {
   try {
     pedidosUsuario.value = await $fetch<any[]>(
       `/api/pedidos?usuarioId=${usuario.value.id}`,
+    )
+    statusDraft.value = pedidosUsuario.value.reduce(
+      (acc: Record<number, string>, pedido: any) => {
+        acc[pedido.id] = pedido.status
+        return acc
+      },
+      {},
     )
   } catch {
     pedidosUsuario.value = []
@@ -284,5 +323,32 @@ const etapaAtingida = (statusAtual: string, statusEtapa: string) => {
 const progressoStatus = (status: string) => {
   const indice = ordemStatus[status] ?? 0
   return `${(indice / 3) * 100}%`
+}
+
+const atualizarStatusPedido = async (pedidoId: number) => {
+  const novoStatus = statusDraft.value[pedidoId]
+  if (!novoStatus) return
+
+  statusAtualizando.value[pedidoId] = true
+  try {
+    const atualizado = await $fetch<any>(`/api/pedidos/${pedidoId}`, {
+      method: 'PATCH',
+      headers: authHeaders.value as Record<string, string>,
+      body: { status: novoStatus },
+    })
+
+    const idx = pedidosUsuario.value.findIndex((p) => p.id === pedidoId)
+    if (idx >= 0) {
+      pedidosUsuario.value[idx] = {
+        ...pedidosUsuario.value[idx],
+        status: atualizado.status,
+      }
+      statusDraft.value[pedidoId] = atualizado.status
+    }
+  } catch (e: any) {
+    alert(e?.data?.message || 'Erro ao atualizar status do pedido')
+  } finally {
+    statusAtualizando.value[pedidoId] = false
+  }
 }
 </script>

@@ -9,7 +9,10 @@ export interface Produto {
   nome: string
   descricao: string
   preco: number
+  frete: number
+  vendas: number
   imagem: string
+  imagens?: string[]
   categoria: string
   estoque: number
   rating: number
@@ -60,7 +63,13 @@ export interface Pedido {
 export interface FiltrosProdutos {
   busca: string
   categoria: string
-  ordenacao: 'nome' | 'preco-asc' | 'preco-desc' | 'rating'
+  ordenacao:
+    | 'nome'
+    | 'preco-asc'
+    | 'preco-desc'
+    | 'rating'
+    | 'mais-vendidos'
+    | 'melhor-avaliados'
   precoMin?: number
   precoMax?: number
   emEstoque?: boolean
@@ -85,6 +94,7 @@ export interface Usuario {
   id: number
   nome: string
   email: string
+  role?: 'CLIENTE' | 'GERENTE'
   telefone: string
   dataCadastro: string
   enderecoPrincipal?: Cliente

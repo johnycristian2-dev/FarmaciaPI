@@ -1,0 +1,15 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="640" rx="64" fill="#FFF7F3"/>
+  <ellipse cx="320" cy="540" rx="188" ry="30" fill="#F0DDD5"/>
+  <rect x="156" y="120" width="328" height="386" rx="34" fill="#FFFFFF" stroke="#E9D8D0" stroke-width="8"/>
+  <rect x="188" y="152" width="264" height="86" rx="22" fill="#C97553"/>
+  <rect x="188" y="264" width="264" height="140" rx="26" fill="#FBEEE7"/>
+  <rect x="188" y="428" width="164" height="18" rx="9" fill="#E5CEC4"/>
+  <rect x="188" y="458" width="124" height="18" rx="9" fill="#E5CEC4"/>
+  <path d="M263 354C263 323.072 288.072 298 319 298C349.928 298 375 323.072 375 354" stroke="#C97553" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="289" cy="342" r="12" fill="#C97553"/>
+  <circle cx="348" cy="327" r="12" fill="#C97553"/>
+  <text x="214" y="204" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700">LORATADINA</text>
+  <text x="214" y="326" fill="#9F5439" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">uso adulto</text>
+  <text x="214" y="388" fill="#B66A49" font-family="Arial, Helvetica, sans-serif" font-size="22">alívio de alergias</text>
+</svg>

@@ -1,9 +1,13 @@
 import bcrypt from 'bcryptjs'
 import { prisma } from '../../utils/prisma'
+import { MANAGER_EMAIL } from '../../utils/managerAuth'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const { name, email, senha, telefone } = body
+  const emailNormalizado = String(email || '')
+    .toLowerCase()
+    .trim()
 
   if (!name || !email || !senha) {
     throw createError({
@@ -12,16 +16,48 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const existe = await prisma.usuario.findUnique({ where: { email } })
+  if (emailNormalizado === MANAGER_EMAIL) {
+    throw createError({
+      statusCode: 403,
+      message: 'Este email é reservado para o perfil de gerente.',
+    })
+  }
+
+  const existe = await prisma.usuario.findFirst({
+    where: {
+      email: {
+        equals: emailNormalizado,
+        mode: 'insensitive',
+      },
+    },
+  })
   if (existe) {
     throw createError({ statusCode: 409, message: 'Email já cadastrado' })
   }
 
   const senhaHash = await bcrypt.hash(senha, 10)
 
-  const usuario = await prisma.usuario.create({
-    data: { name, email, senha: senhaHash, telefone: telefone || null },
-  })
+  let usuario: any
+  try {
+    usuario = await prisma.usuario.create({
+      data: {
+        name,
+        email: emailNormalizado,
+        senha: senhaHash,
+        telefone: telefone || null,
+        role: 'CLIENTE',
+      },
+    })
+  } catch {
+    usuario = await prisma.usuario.create({
+      data: {
+        name,
+        email: emailNormalizado,
+        senha: senhaHash,
+        telefone: telefone || null,
+      },
+    })
+  }
 
   const { senha: _, ...usuarioSemSenha } = usuario
   return usuarioSemSenha

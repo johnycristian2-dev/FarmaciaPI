@@ -1,12 +1,40 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div v-if="produto" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-      <!-- Imagem -->
       <div
-        class="bg-gradient-to-br from-pastel-100 to-pastel-200 rounded-2xl p-12 flex items-center justify-center h-96"
+        class="bg-gradient-to-br from-slate-50 via-white to-pastel-100 rounded-2xl p-10 flex items-center justify-center h-96"
       >
-        <div class="text-center">
-          <div class="text-9xl mb-4">{{ produto.imagem }}</div>
+        <div class="w-full text-center">
+          <img
+            :src="imagemProduto"
+            :alt="produto.nome"
+            class="mx-auto mb-6 h-72 w-full max-w-sm object-contain"
+            @error="onImageError"
+          />
+          <div
+            v-if="imagensProduto.length > 1"
+            class="mb-4 flex justify-center gap-2 overflow-x-auto pb-1"
+          >
+            <button
+              v-for="(imagem, index) in imagensProduto"
+              :key="`${imagem}-${index}`"
+              type="button"
+              @click="selecionarImagem(imagem)"
+              class="rounded-lg bg-white p-1 ring-1"
+              :class="
+                imagem === imagemProduto
+                  ? 'ring-pastel-600'
+                  : 'ring-pastel-200 hover:ring-pastel-400'
+              "
+            >
+              <img
+                :src="imagem"
+                :alt="`${produto.nome} - foto ${index + 1}`"
+                class="h-14 w-14 rounded-md object-contain"
+                @error="onImageError"
+              />
+            </button>
+          </div>
           <span
             class="inline-block bg-pastel-200 text-pastel-800 text-sm font-semibold px-4 py-2 rounded-full"
           >
@@ -39,16 +67,47 @@
         <div>
           <p class="text-lg text-pastel-700 mb-4">{{ produto.descricao }}</p>
           <div class="bg-pastel-50 p-4 rounded-lg border-l-4 border-pastel-500">
-            <p class="text-pastel-700 text-sm">
-              ℹ️ Este medicamento não necessita de prescrição médica, mas
-              consulte um profissional se tiver dúvidas.
+            <p class="flex items-start gap-2 text-pastel-700 text-sm">
+              <Icon name="information" size="18" class="mt-0.5 flex-shrink-0" />
+              <span>
+                Este medicamento não necessita de prescrição médica, mas
+                consulte um profissional se tiver dúvidas.
+              </span>
             </p>
           </div>
         </div>
 
-        <!-- Estoque -->
+        <div
+          class="bg-white border-2 border-pastel-200 rounded-xl p-4 space-y-2"
+        >
+          <h3 class="flex items-center gap-2 font-bold text-pastel-900">
+            <Icon name="information" size="18" />
+            <span>Informações do produto</span>
+          </h3>
+          <p class="text-sm text-pastel-700">
+            <span class="font-semibold">Indicação:</span>
+            {{ informacoesProduto.indicacao }}
+          </p>
+          <p class="text-sm text-pastel-700">
+            <span class="font-semibold">Composição base:</span>
+            {{ informacoesProduto.composicao }}
+          </p>
+          <p class="text-sm text-pastel-700">
+            <span class="font-semibold">Como usar:</span>
+            {{ informacoesProduto.uso }}
+          </p>
+          <p class="text-sm text-pastel-700">
+            <span class="font-semibold">Cuidados:</span>
+            {{ informacoesProduto.cuidados }}
+          </p>
+        </div>
+
         <div class="flex items-center gap-4 p-4 bg-pastel-100 rounded-lg">
-          <span class="text-2xl">📦</span>
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-pastel-700 shadow-sm"
+          >
+            <Icon name="package-variant" size="20" />
+          </span>
           <div>
             <p class="font-bold text-pastel-900">
               {{ produto.estoque }} unidades em estoque
@@ -64,9 +123,55 @@
           <p class="text-5xl font-bold text-pastel-600">
             {{ formatarMoeda(produto.preco) }}
           </p>
+          <p class="text-sm text-pastel-700 mt-2">
+            Frete por unidade: {{ formatarMoeda(produto.frete) }}
+          </p>
         </div>
 
-        <!-- Adicionar ao carrinho -->
+        <div class="bg-white rounded-xl border-2 border-pastel-200 p-4">
+          <p class="mb-2 flex items-center gap-2 font-bold text-pastel-900">
+            <Icon name="truck" size="18" />
+            <span>Calcular frete</span>
+          </p>
+          <div class="flex gap-2">
+            <input
+              v-model="cepFrete"
+              type="text"
+              maxlength="9"
+              placeholder="Digite seu CEP"
+              class="flex-1 px-3 py-2 border border-pastel-300 rounded-lg focus:outline-none focus:border-pastel-500"
+            />
+            <button
+              type="button"
+              @click="calcularFreteProduto"
+              :disabled="buscandoCep"
+              class="px-4 py-2 bg-pastel-500 hover:bg-pastel-600 disabled:opacity-50 text-white rounded-lg font-semibold transition"
+            >
+              {{ buscandoCep ? '...' : 'Calcular' }}
+            </button>
+          </div>
+
+          <p v-if="erroCep" class="text-red-500 text-sm mt-2">{{ erroCep }}</p>
+
+          <div
+            v-if="freteCalculado !== null && enderecoFrete"
+            class="mt-3 bg-pastel-50 border border-pastel-200 rounded-lg p-3 text-sm text-pastel-800"
+          >
+            <p>
+              Frete estimado para {{ enderecoFrete.localidade }} -
+              {{ enderecoFrete.uf }}:
+              <span class="font-bold text-pastel-900">{{
+                formatarMoeda(freteCalculado)
+              }}</span>
+            </p>
+            <p>
+              Prazo estimado:
+              <span class="font-semibold">{{ prazoEntregaDias }} dia(s)</span>
+              (até {{ dataEntregaEstimada }})
+            </p>
+          </div>
+        </div>
+
         <div class="flex flex-col gap-3">
           <div class="flex items-center gap-4">
             <label class="text-pastel-800 font-semibold">Quantidade:</label>
@@ -77,7 +182,7 @@
                 @click="quantidade = Math.max(1, quantidade - 1)"
                 class="px-4 py-2 hover:bg-pastel-100 transition"
               >
-                ➖
+                <Icon name="minus" size="18" />
               </button>
               <input
                 v-model.number="quantidade"
@@ -90,7 +195,7 @@
                 @click="quantidade = Math.min(produto.estoque, quantidade + 1)"
                 class="px-4 py-2 hover:bg-pastel-100 transition"
               >
-                ➕
+                <Icon name="plus" size="18" />
               </button>
             </div>
           </div>
@@ -100,7 +205,8 @@
             @click="adicionarAoCarrinhoCompleto"
             class="w-full bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 text-white font-bold py-4 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-3 text-lg"
           >
-            🛒 Adicionar ao Carrinho
+            <Icon name="shopping-cart" size="20" />
+            <span>Adicionar ao Carrinho</span>
           </button>
           <button
             v-else
@@ -313,9 +419,10 @@
       </div>
     </section>
 
-    <!-- Produto não encontrado -->
     <div v-else class="text-center py-12">
-      <div class="text-6xl mb-4">⚠️</div>
+      <div class="mb-4 flex justify-center text-pastel-500">
+        <Icon name="alert-circle" size="52" />
+      </div>
       <h1 class="text-3xl font-bold text-pastel-700 mb-2">
         Produto não encontrado
       </h1>
@@ -336,12 +443,20 @@
 import { useProdutos } from '~/composables/useProdutos'
 import { useCarrinho } from '~/composables/useCarrinho'
 import { useAvaliacoes } from '~/composables/useAvaliacoes'
+import { useViaCep } from '~/composables/useViaCep'
 import { formatarMoeda } from '~/utils/formatters'
+import {
+  getDefaultProductImage,
+  resolveProductImage,
+  resolveProductImages,
+} from '~/utils/produtoImagem'
 
 const route = useRoute()
 const router = useRouter()
-const { getProdutoById, getProdutosPorCategoria } = useProdutos()
+const { getProdutoById, getProdutosPorCategoria, carregarProdutos } =
+  useProdutos()
 const { adicionarAoCarrinho } = useCarrinho()
+const { buscarCep, buscandoCep, erroCep } = useViaCep()
 const {
   getAvaliacoesPorProduto,
   carregarAvaliacoes,
@@ -350,19 +465,171 @@ const {
 } = useAvaliacoes()
 
 const quantidade = ref(1)
+const cepFrete = ref('')
+const freteCalculado = ref<number | null>(null)
+const prazoEntregaDias = ref<number | null>(null)
+const enderecoFrete = ref<{
+  localidade: string
+  uf: string
+} | null>(null)
 const mostraFormularioAvaliacao = ref(false)
+const imagemSelecionada = ref('')
 const produtoId = computed(() => Number(route.params.id))
 const produto = computed(() => getProdutoById(produtoId.value))
+const imagensProduto = computed<string[]>(() =>
+  produto.value
+    ? resolveProductImages(produto.value).filter(
+        (item): item is string => typeof item === 'string' && item.length > 0,
+      )
+    : [getDefaultProductImage()],
+)
+const imagemProduto = computed(
+  () =>
+    imagemSelecionada.value ||
+    (produto.value
+      ? resolveProductImage(produto.value)
+      : getDefaultProductImage()),
+)
 const avaliacoesProduto = computed(() =>
   getAvaliacoesPorProduto(produtoId.value),
 )
 const mediaAvaliacao = computed(() => getMediaAvaliacao(produtoId.value))
+
+const onImageError = (event: Event) => {
+  const target = event.target as HTMLImageElement | null
+  if (!target) return
+  target.src = getDefaultProductImage()
+}
+
+const selecionarImagem = (imagem: string) => {
+  imagemSelecionada.value = imagem
+}
 
 const formularioAvaliacao = ref({
   usuario: '',
   rating: 5,
   titulo: '',
   comentario: '',
+})
+
+watch(cepFrete, (val) => {
+  const digits = val.replace(/\D/g, '').slice(0, 8)
+  cepFrete.value =
+    digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits
+})
+
+const dataEntregaEstimada = computed(() => {
+  if (!prazoEntregaDias.value) return ''
+  const data = new Date()
+  data.setDate(data.getDate() + prazoEntregaDias.value)
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(data)
+})
+
+const calcularFreteProduto = async () => {
+  if (!produto.value) return
+
+  const endereco = await buscarCep(cepFrete.value)
+  if (!endereco) {
+    freteCalculado.value = null
+    prazoEntregaDias.value = null
+    enderecoFrete.value = null
+    return
+  }
+
+  enderecoFrete.value = {
+    localidade: endereco.localidade,
+    uf: endereco.uf,
+  }
+
+  const multiplicadorUf: Record<string, number> = {
+    SP: 1,
+    RJ: 1.05,
+    MG: 1.08,
+    ES: 1.1,
+    PR: 1.12,
+    SC: 1.14,
+    RS: 1.16,
+    DF: 1.18,
+    GO: 1.2,
+    MS: 1.2,
+    MT: 1.22,
+    BA: 1.25,
+    SE: 1.25,
+    AL: 1.27,
+    PE: 1.28,
+    PB: 1.28,
+    RN: 1.3,
+    CE: 1.32,
+    PI: 1.33,
+    MA: 1.35,
+    TO: 1.35,
+    PA: 1.38,
+    AP: 1.4,
+    AM: 1.45,
+    RO: 1.45,
+    AC: 1.5,
+    RR: 1.5,
+  }
+
+  const fatorUf = multiplicadorUf[endereco.uf] || 1.25
+  const cepLimpo = cepFrete.value.replace(/\D/g, '')
+  const prefixo = cepLimpo ? Number(cepLimpo[0]) : 0
+  const fatorCep =
+    prefixo <= 2 ? 1 : prefixo <= 5 ? 1.08 : prefixo <= 7 ? 1.15 : 1.25
+  const fator = Number((fatorUf * fatorCep).toFixed(2))
+  const freteBase = produto.value.frete
+  const frete = Math.max(3.5, Number((freteBase * fator).toFixed(2)))
+  freteCalculado.value = frete
+
+  if (fator <= 1.1) prazoEntregaDias.value = 1
+  else if (fator <= 1.25) prazoEntregaDias.value = 2
+  else if (fator <= 1.45) prazoEntregaDias.value = 3
+  else prazoEntregaDias.value = 4
+}
+
+const informacoesProduto = computed(() => {
+  if (!produto.value) {
+    return {
+      indicacao: '',
+      composicao: '',
+      uso: '',
+      cuidados: '',
+    }
+  }
+
+  const porCategoria: Record<string, any> = {
+    Analgésicos: {
+      indicacao: 'Dores leves a moderadas e estados febris.',
+      composicao: 'Princípios ativos analgésicos em concentração oral.',
+      uso: 'Tomar conforme orientação da bula, com água.',
+      cuidados: 'Não exceder a dose diária recomendada.',
+    },
+    Vitaminas: {
+      indicacao: 'Suporte nutricional e imunidade.',
+      composicao: 'Vitaminas e minerais de suporte metabólico.',
+      uso: 'Uso diário, preferencialmente após refeição.',
+      cuidados: 'Manter fora do alcance de crianças.',
+    },
+    'Anti-inflamatórios': {
+      indicacao: 'Inflamações e dores musculares/articulares.',
+      composicao: 'Anti-inflamatório não esteroidal em dose oral.',
+      uso: 'Utilizar no menor tempo possível para controle dos sintomas.',
+      cuidados: 'Evitar uso prolongado sem orientação médica.',
+    },
+  }
+
+  return (
+    porCategoria[produto.value.categoria] || {
+      indicacao: 'Uso de suporte para sintomas comuns da categoria.',
+      composicao: 'Composição detalhada disponível na embalagem.',
+      uso: 'Seguir orientações de bula e profissional de saúde.',
+      cuidados: 'Suspender o uso em caso de reação adversa.',
+    }
+  )
 })
 
 const produtosRelacionados = computed(() => {
@@ -408,8 +675,8 @@ const enviarAvaliacao = async () => {
 
 const adicionarAoCarrinhoCompleto = () => {
   if (produto.value) {
-    adicionarAoCarrinho(produto.value)
-    alert(`${produto.value.nome} adicionado ao carrinho!`)
+    adicionarAoCarrinho(produto.value, quantidade.value)
+    alert(`${quantidade.value}x ${produto.value.nome} adicionado ao carrinho!`)
     quantidade.value = 1
   }
 }
@@ -418,6 +685,25 @@ const voltarAoCatalogo = () => {
   router.push('/')
 }
 
-onMounted(() => carregarAvaliacoes(produtoId.value))
-watch(produtoId, (novoId) => carregarAvaliacoes(novoId))
+onMounted(async () => {
+  await carregarProdutos()
+  imagemSelecionada.value = imagensProduto.value[0] || getDefaultProductImage()
+  carregarAvaliacoes(produtoId.value)
+})
+
+watch(produtoId, async (novoId) => {
+  await carregarProdutos()
+  imagemSelecionada.value = imagensProduto.value[0] || getDefaultProductImage()
+  carregarAvaliacoes(novoId)
+})
+
+watch(
+  imagensProduto,
+  (novasImagens) => {
+    if (!novasImagens.includes(imagemSelecionada.value)) {
+      imagemSelecionada.value = novasImagens[0] || getDefaultProductImage()
+    }
+  },
+  { immediate: true },
+)
 </script>

@@ -1,6 +1,16 @@
 import { prisma } from '../../utils/prisma'
+import { enviarEmail } from '../../utils/mailer'
+
+const STATUS_LABELS: Record<string, string> = {
+  confirmado: 'Confirmado',
+  processando: 'Processando',
+  enviado: 'Enviado',
+  entregue: 'Entregue',
+  cancelado: 'Cancelado',
+}
 
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig()
   const body = await readBody(event)
   const { usuarioId, cliente, itens, subtotal, frete, desconto, total } = body
 
@@ -41,6 +51,20 @@ export default defineEventHandler(async (event) => {
     },
     include: { itens: true },
   })
+
+  const linkPedido = `${config.appBaseUrl}/pedido/${pedido.id}`
+  const statusLabel = STATUS_LABELS[pedido.status] || pedido.status
+
+  try {
+    await enviarEmail({
+      to: pedido.clienteEmail,
+      subject: `Pedido #${pedido.id} confirmado`,
+      text: `Olá ${pedido.clienteNome},\n\nSeu pedido #${pedido.id} foi confirmado.\nStatus: ${statusLabel}\nTotal: R$ ${pedido.total.toFixed(2)}\n\nAcompanhe em: ${linkPedido}\n\nEquipe Pills Paradise`,
+      html: `<p>Olá <strong>${pedido.clienteNome}</strong>,</p><p>Seu pedido <strong>#${pedido.id}</strong> foi confirmado.</p><p>Status: <strong>${statusLabel}</strong><br/>Total: <strong>R$ ${pedido.total.toFixed(2)}</strong></p><p>Acompanhe em: <a href="${linkPedido}">${linkPedido}</a></p><p>Equipe Pills Paradise</p>`,
+    })
+  } catch (erro) {
+    console.warn('Falha ao enviar email de confirmacao:', erro)
+  }
 
   return pedido
 })

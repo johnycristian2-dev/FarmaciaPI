@@ -1,15 +1,16 @@
 export const useCarrinho = () => {
   const carrinho = useState<any[]>('carrinho', () => [])
 
-  const adicionarAoCarrinho = (produto: any) => {
+  const adicionarAoCarrinho = (produto: any, quantidade = 1) => {
     const itemExistente = carrinho.value.find((item) => item.id === produto.id)
+    const quantidadeFinal = Math.max(1, quantidade)
 
     if (itemExistente) {
-      itemExistente.quantidade++
+      itemExistente.quantidade += quantidadeFinal
     } else {
       carrinho.value.push({
         ...produto,
-        quantidade: 1,
+        quantidade: quantidadeFinal,
       })
     }
   }
@@ -40,6 +41,13 @@ export const useCarrinho = () => {
     )
   })
 
+  const freteTotal = computed(() => {
+    return carrinho.value.reduce(
+      (acc, item) => acc + (item.frete || 0) * item.quantidade,
+      0,
+    )
+  })
+
   return {
     carrinho: readonly(carrinho),
     adicionarAoCarrinho,
@@ -48,5 +56,6 @@ export const useCarrinho = () => {
     limparCarrinho,
     totalItens,
     total,
+    freteTotal,
   }
 }

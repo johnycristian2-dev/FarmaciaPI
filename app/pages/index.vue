@@ -1,87 +1,92 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <!-- Hero Section -->
-    <section class="mb-12">
-      <div
-        class="bg-gradient-to-r from-pastel-200 to-pastel-300 rounded-2xl p-8 md:p-12 text-center"
-      >
-        <h1 class="text-4xl md:text-5xl font-bold text-pastel-900 mb-4">
-          🏥 Bem-vindo à Pills Paradise
-        </h1>
-        <p class="text-lg text-pastel-800 mb-6 max-w-2xl mx-auto">
-          Sua farmácia online de confiança. Medicamentos de qualidade com
-          entrega rápida e segura.
-        </p>
-        <button
-          @click="scrollToCatalogo"
-          class="bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 inline-flex items-center gap-2"
-        >
-          💊 Explorar Catálogo
-        </button>
-      </div>
-    </section>
-
-    <!-- Filtros e Pesquisa -->
-    <section class="mb-8">
-      <div class="bg-white rounded-xl shadow-md p-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Busca -->
-          <div>
-            <label class="block text-pastel-800 font-semibold mb-2"
-              >Buscar</label
-            >
-            <input
-              v-model="buscaTermo"
-              type="text"
-              placeholder="Digite o nome do medicamento..."
-              class="w-full px-4 py-2 bg-pastel-50 text-pastel-900 placeholder-pastel-400 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition"
-            />
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <section class="pp-enter rounded-3xl overflow-hidden border border-[#cfe1f0] bg-gradient-to-r from-[#0f2d4a] via-[#1a4d79] to-[#1f7ae0] text-white p-8 md:p-12 mb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="uppercase tracking-[0.2em] text-xs text-[#b4d8ff] mb-3">Farmacia digital</p>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+            Cuidado confiavel, entrega rapida e compra simples
+          </h1>
+          <p class="text-[#d2e8ff] max-w-xl mb-6">
+            Compre medicamentos e itens de saude com previsao de entrega por CEP,
+            acompanhamento de pedidos e suporte especializado.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button @click="scrollToCatalogo" class="px-6 py-3 rounded-xl bg-white text-[#0f2d4a] font-bold hover:bg-[#e8f4ff] transition">
+              Explorar catalogo
+            </button>
+            <NuxtLink to="/checkout" class="px-6 py-3 rounded-xl bg-[#00a67e] text-white font-bold hover:bg-[#008f6c] transition">
+              Finalizar compra
+            </NuxtLink>
           </div>
+        </div>
 
-          <!-- Categoria -->
-          <div>
-            <label class="block text-pastel-800 font-semibold mb-2"
-              >Categoria</label
-            >
-            <select
-              v-model="categoriaAtiva"
-              class="w-full px-4 py-2 bg-pastel-50 text-pastel-900 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition"
-            >
-              <option value="">Todas as categorias</option>
-              <option v-for="cat in categorias" :key="cat" :value="cat">
-                {{ cat }}
-              </option>
-            </select>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
+            <p class="text-2xl font-extrabold">+{{ produtos.length }}</p>
+            <p class="text-sm text-[#d2e8ff]">Produtos ativos</p>
           </div>
-
-          <!-- Ordenação -->
-          <div>
-            <label class="block text-pastel-800 font-semibold mb-2"
-              >Ordenar por</label
-            >
-            <select
-              v-model="ordenacao"
-              class="w-full px-4 py-2 bg-pastel-50 text-pastel-900 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition"
-            >
-              <option value="nome">Nome</option>
-              <option value="preco-asc">Menor preço</option>
-              <option value="preco-desc">Maior preço</option>
-              <option value="rating">Avaliação</option>
-            </select>
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
+            <p class="text-2xl font-extrabold">24h</p>
+            <p class="text-sm text-[#d2e8ff]">Janela de envio</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-4 col-span-2">
+            <p class="text-sm text-[#d2e8ff]">Compra protegida, notificacoes por email e status do pedido em tempo real.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Resultados -->
-    <section ref="catalogoRef">
+    <section class="pp-surface rounded-2xl p-5 mb-8 pp-enter">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-[#36506a] mb-2">Buscar</label>
+          <input
+            v-model="buscaTermo"
+            type="text"
+            placeholder="Ex: dipirona, vitamina, dor"
+            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-[#36506a] mb-2">Categoria</label>
+          <select
+            v-model="categoriaAtiva"
+            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+          >
+            <option value="">Todas as categorias</option>
+            <option v-for="cat in categorias" :key="cat" :value="cat">
+              {{ cat }}
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-[#36506a] mb-2">Ordenar por</label>
+          <select
+            v-model="ordenacao"
+            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+          >
+            <option value="nome">Nome</option>
+            <option value="preco-asc">Menor preco</option>
+            <option value="preco-desc">Maior preco</option>
+            <option value="rating">Avaliacao</option>
+            <option value="mais-vendidos">Mais vendidos</option>
+            <option value="melhor-avaliados">Melhor avaliados</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section ref="catalogoRef" class="pp-enter">
       <div v-if="produtosFiltrados.length > 0">
-        <h2 class="text-3xl font-bold text-pastel-900 mb-8">
-          💊 Catálogo de Medicamentos
-        </h2>
-        <div
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-        >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <h2 class="text-3xl font-bold text-[#12263a]">Catalogo de Medicamentos</h2>
+          <p class="text-sm text-[#5d738b]">{{ produtosFiltrados.length }} resultado(s) encontrados</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <ProdutoCard
             v-for="produto in produtosFiltrados"
             :key="produto.id"
@@ -89,59 +94,32 @@
           />
         </div>
       </div>
-      <div v-else class="text-center py-12">
-        <div class="text-8xl text-pastel-300 mx-auto mb-4">🔍</div>
-        <h3 class="text-2xl font-bold text-pastel-700 mb-2">
-          Nenhum produto encontrado
-        </h3>
-        <p class="text-pastel-600 mb-6">
-          Tente ajustar seus filtros ou buscar por outro medicamento.
-        </p>
-        <button
-          @click="limparFiltros"
-          class="bg-gradient-to-r from-pastel-500 to-pastel-600 text-white font-bold py-2 px-6 rounded-lg hover:from-pastel-600 hover:to-pastel-700 transition"
-        >
-          Limpar Filtros
+
+      <div v-else class="pp-surface rounded-2xl text-center py-14 px-4">
+        <div class="text-7xl mb-3">🔎</div>
+        <h3 class="text-2xl font-bold text-[#193650] mb-2">Nenhum produto encontrado</h3>
+        <p class="text-[#5d738b] mb-6">Ajuste sua busca ou remova filtros para visualizar mais itens.</p>
+        <button @click="limparFiltros" class="px-6 py-3 rounded-xl bg-[#1f7ae0] hover:bg-[#125fba] text-white font-bold transition">
+          Limpar filtros
         </button>
       </div>
     </section>
 
-    <!-- Benefícios -->
-    <section class="mt-16 pt-12 border-t border-pastel-200">
-      <h2 class="text-3xl font-bold text-pastel-900 mb-8 text-center">
-        Por que escolher Pills Paradise?
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition border-l-4 border-pastel-500"
-        >
-          <div class="text-5xl mb-4">🚚</div>
-          <h3 class="text-xl font-bold text-pastel-900 mb-2">Entrega Rápida</h3>
-          <p class="text-pastel-700">
-            Entregamos seus medicamentos em até 24 horas para as principais
-            cidades.
-          </p>
-        </div>
-
-        <div
-          class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition border-l-4 border-pastel-500"
-        >
-          <div class="text-5xl mb-4">✅</div>
-          <h3 class="text-xl font-bold text-pastel-900 mb-2">100% Seguro</h3>
-          <p class="text-pastel-700">
-            Todos os produtos são verificados e vêm de fabricantes registrados.
-          </p>
-        </div>
-
-        <div
-          class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition border-l-4 border-pastel-500"
-        >
-          <div class="text-5xl mb-4">💰</div>
-          <h3 class="text-xl font-bold text-pastel-900 mb-2">Melhor Preço</h3>
-          <p class="text-pastel-700">
-            Garantimos os melhores preços do mercado com promoções especiais.
-          </p>
-        </div>
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
+      <div class="pp-surface rounded-2xl p-5">
+        <p class="text-2xl mb-2">🚚</p>
+        <h3 class="font-bold text-[#12263a] mb-1">Entrega inteligente</h3>
+        <p class="text-sm text-[#5d738b]">Calculo dinamico de frete com previsao por CEP e regiao.</p>
+      </div>
+      <div class="pp-surface rounded-2xl p-5">
+        <p class="text-2xl mb-2">🔒</p>
+        <h3 class="font-bold text-[#12263a] mb-1">Checkout seguro</h3>
+        <p class="text-sm text-[#5d738b]">Fluxo de compra com salvamento de endereco e pagamento favorito.</p>
+      </div>
+      <div class="pp-surface rounded-2xl p-5">
+        <p class="text-2xl mb-2">📦</p>
+        <h3 class="font-bold text-[#12263a] mb-1">Rastreio transparente</h3>
+        <p class="text-sm text-[#5d738b]">Acompanhe status e historico dos pedidos em tempo real.</p>
       </div>
     </section>
   </div>
@@ -153,12 +131,12 @@ import { useCarrinho } from '~/composables/useCarrinho'
 import { useAvaliacoes } from '~/composables/useAvaliacoes'
 
 const route = useRoute()
-const { produtos, getProdutosPorCategoria, getCategorias, buscarProdutos } =
+const { produtos, getCategorias, buscarProdutos, carregarProdutos } =
   useProdutos()
 const { adicionarAoCarrinho } = useCarrinho()
 const { carregarMediasGlobais, mediaAvaliacao } = useAvaliacoes()
 
-const categorias = getCategorias()
+const categorias = computed(() => getCategorias())
 const buscaTermo = ref((route.query.busca as string) || '')
 const categoriaAtiva = ref('')
 const ordenacao = ref('nome')
@@ -182,6 +160,15 @@ const produtosFiltrados = computed(() => {
     resultado.sort((a, b) => a.preco - b.preco)
   } else if (ordenacao.value === 'preco-desc') {
     resultado.sort((a, b) => b.preco - a.preco)
+  } else if (ordenacao.value === 'mais-vendidos') {
+    resultado.sort((a, b) => b.vendas - a.vendas)
+  } else if (ordenacao.value === 'melhor-avaliados') {
+    resultado.sort((a, b) => {
+      const rA = mediaAvaliacao(a.id) || a.rating
+      const rB = mediaAvaliacao(b.id) || b.rating
+      if (rB !== rA) return rB - rA
+      return b.recomendacoes - a.recomendacoes
+    })
   } else if (ordenacao.value === 'rating') {
     resultado.sort((a, b) => {
       const rA = mediaAvaliacao(a.id) || a.rating
@@ -213,6 +200,7 @@ watch(
 )
 
 onMounted(async () => {
+  await carregarProdutos()
   carregarMediasGlobais()
   if (route.query.busca) {
     scrollToCatalogo()

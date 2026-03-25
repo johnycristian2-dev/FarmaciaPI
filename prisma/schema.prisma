@@ -12,10 +12,29 @@ model Usuario {
   name         String
   email        String       @unique
   senha        String
+  role         String       @default("CLIENTE")
   telefone     String?
   dataCadastro DateTime     @default(now())
   pedidos      Pedido[]
   avaliacoes   Avaliacao[]
+}
+
+model Produto {
+  id           Int      @id @default(autoincrement())
+  nome         String   @unique
+  descricao    String
+  preco        Float
+  frete        Float
+  vendas       Int      @default(0)
+  imagem       String
+  imagens      String[] @default([])
+  categoria    String
+  estoque      Int
+  rating       Float    @default(0)
+  recomendacoes Int     @default(0)
+  ativo        Boolean  @default(true)
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
 }
 
 model Pedido {

@@ -1,0 +1,23 @@
+ALTER TABLE "Usuario"
+ADD COLUMN "role" TEXT NOT NULL DEFAULT 'CLIENTE';
+
+CREATE TABLE "Produto" (
+  "id" SERIAL NOT NULL,
+  "nome" TEXT NOT NULL,
+  "descricao" TEXT NOT NULL,
+  "preco" DOUBLE PRECISION NOT NULL,
+  "frete" DOUBLE PRECISION NOT NULL,
+  "vendas" INTEGER NOT NULL DEFAULT 0,
+  "imagem" TEXT NOT NULL,
+  "categoria" TEXT NOT NULL,
+  "estoque" INTEGER NOT NULL,
+  "rating" DOUBLE PRECISION NOT NULL DEFAULT 0,
+  "recomendacoes" INTEGER NOT NULL DEFAULT 0,
+  "ativo" BOOLEAN NOT NULL DEFAULT true,
+  "criadoEm" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "atualizadoEm" TIMESTAMP(3) NOT NULL,
+
+  CONSTRAINT "Produto_pkey" PRIMARY KEY ("id")
+);
+
+CREATE UNIQUE INDEX "Produto_nome_key" ON "Produto"("nome");
