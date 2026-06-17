@@ -1,18 +1,16 @@
 <template>
   <div
-    class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 animate-fadeIn"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 animate-fadeIn"
     @click="$emit('close')"
   >
     <div
-      class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-96 overflow-hidden flex flex-col"
+      class="flex max-h-[34rem] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_40px_100px_-45px_rgba(15,23,42,0.55)]"
       @click.stop
     >
-      <div
-        class="bg-gradient-to-r from-pastel-400 to-pastel-500 p-6 flex justify-between items-center"
-      >
+      <div class="flex items-center justify-between bg-slate-900 p-6">
         <div class="flex items-center gap-3">
           <span
-            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 text-white ring-1 ring-white/20"
+            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-white"
           >
             <Icon name="shopping-cart" size="20" />
           </span>
@@ -20,7 +18,7 @@
         </div>
         <button
           @click="$emit('close')"
-          class="flex h-9 w-9 items-center justify-center rounded-full text-white transition hover:bg-pastel-600"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-white transition hover:bg-slate-700"
           aria-label="Fechar carrinho"
         >
           <Icon name="close" size="18" />
@@ -34,7 +32,7 @@
         <div
           v-for="item in carrinho"
           :key="item.id"
-          class="flex items-center gap-3 bg-pastel-50 p-3 rounded-lg group hover:bg-pastel-100 transition"
+          class="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 transition hover:bg-emerald-50"
         >
           <img
             :src="resolveProductImage(item)"
@@ -43,26 +41,26 @@
             @error="onImageError"
           />
           <div class="flex-1">
-            <p class="font-semibold text-pastel-900 text-sm">{{ item.nome }}</p>
-            <p class="text-pastel-600 text-xs">
+            <p class="text-sm font-semibold text-slate-900">{{ item.nome }}</p>
+            <p class="text-xs text-slate-600">
               {{ formatarMoeda(item.preco) }} x {{ item.quantidade }}
             </p>
           </div>
           <div class="flex items-center gap-2">
             <button
               @click="atualizarQuantidade(item.id, item.quantidade - 1)"
-              class="p-1 rounded hover:bg-pastel-200 transition text-pastel-800"
+              class="rounded p-1 text-slate-700 transition hover:bg-slate-200"
               aria-label="Diminuir quantidade"
             >
               <Icon name="minus" size="18" />
             </button>
             <span
-              class="text-sm font-semibold text-pastel-800 w-6 text-center"
+              class="w-6 text-center text-sm font-semibold text-slate-800"
               >{{ item.quantidade }}</span
             >
             <button
               @click="atualizarQuantidade(item.id, item.quantidade + 1)"
-              class="p-1 rounded hover:bg-pastel-200 transition text-pastel-800"
+              class="rounded p-1 text-slate-700 transition hover:bg-slate-200"
               aria-label="Aumentar quantidade"
             >
               <Icon name="plus" size="18" />
@@ -81,12 +79,12 @@
       <div v-else class="flex-1 flex items-center justify-center">
         <div class="text-center">
           <div
-            class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-pastel-100 text-pastel-400"
+            class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-500"
           >
             <Icon name="shopping-cart" size="30" />
           </div>
-          <p class="text-pastel-600 font-semibold">Seu carrinho está vazio</p>
-          <p class="text-pastel-400 text-sm">
+          <p class="font-semibold text-slate-700">Seu carrinho está vazio</p>
+          <p class="text-sm text-slate-500">
             Adicione medicamentos para começar!
           </p>
         </div>
@@ -94,22 +92,22 @@
 
       <div
         v-if="carrinho.length > 0"
-        class="border-t border-pastel-200 p-4 space-y-3"
+        class="space-y-3 border-t border-slate-200 p-4"
       >
-        <div class="flex justify-between text-lg font-bold text-pastel-900">
+        <div class="flex justify-between text-lg font-bold text-slate-900">
           <span>Total:</span>
-          <span class="text-pastel-600">{{ formatarMoeda(total) }}</span>
+          <span class="text-emerald-700">{{ formatarMoeda(total) }}</span>
         </div>
         <button
           @click="continuarCompra"
-          class="w-full bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 text-white font-bold py-3 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-2"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 font-bold text-white transition hover:bg-emerald-800"
         >
           <Icon name="credit-card" size="18" />
           <span>Ir para Checkout</span>
         </button>
         <button
           @click="limparCarrinho"
-          class="w-full bg-pastel-100 hover:bg-pastel-200 text-pastel-800 font-semibold py-2 rounded-lg transition"
+          class="w-full rounded-xl bg-slate-100 py-2 font-semibold text-slate-700 transition hover:bg-slate-200"
         >
           Limpar Carrinho
         </button>

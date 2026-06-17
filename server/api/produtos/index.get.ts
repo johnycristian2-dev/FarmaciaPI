@@ -158,6 +158,7 @@ export default defineEventHandler(async (event) => {
         estoque: true,
         rating: true,
         recomendacoes: true,
+        exigeReceita: true,
         ativo: true,
         criadoEm: true,
         atualizadoEm: true,

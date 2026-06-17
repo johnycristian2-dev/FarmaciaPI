@@ -1,114 +1,116 @@
 <template>
   <footer
-    class="bg-gradient-to-r from-pastel-700 to-pastel-800 text-white mt-16"
+    class="mt-20 border-t border-[#12395b]/20 bg-[#0c2338] text-slate-100"
   >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-        <div>
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
           <div class="mb-4 flex items-center gap-3">
             <span
-              class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/15"
+              class="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-900/30"
             >
               <Icon name="pill" size="20" />
             </span>
-            <h3 class="text-lg font-bold">Pills Paradise</h3>
+            <div>
+              <h3 class="text-lg font-bold tracking-tight">Pills Paradise</h3>
+              <p class="text-[11px] tracking-[0.16em] text-slate-300">
+                MARKETPLACE HEALTH
+              </p>
+            </div>
           </div>
-          <p class="text-pastel-100 text-sm">
-            Sua farmácia online de confiança. Medicamentos de qualidade com
-            segurança garantida.
+          <p class="max-w-sm text-sm leading-6 text-slate-300">
+            Plataforma de farmácia digital com foco em conveniência, curadoria
+            de produtos e experiência de compra segura para o dia a dia.
           </p>
         </div>
 
-        <div>
-          <h3 class="text-lg font-bold mb-4">Links Rápidos</h3>
+        <div class="lg:col-span-2">
+          <h4
+            class="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-slate-300"
+          >
+            Navegação
+          </h4>
           <ul class="space-y-2 text-sm">
+            <li><NuxtLink to="/" class="footer-link">Início</NuxtLink></li>
+            <li><NuxtLink to="/sobre" class="footer-link">Sobre</NuxtLink></li>
             <li>
-              <NuxtLink
-                to="/"
-                class="text-pastel-100 hover:text-white transition"
-              >
-                Home
-              </NuxtLink>
+              <NuxtLink to="/pedidos" class="footer-link">Pedidos</NuxtLink>
             </li>
             <li>
-              <NuxtLink
-                to="/sobre"
-                class="text-pastel-100 hover:text-white transition"
+              <NuxtLink to="/politica-troca-reembolso" class="footer-link"
+                >Trocas e Reembolso</NuxtLink
               >
-                Sobre
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                to="/politica-troca-reembolso"
-                class="text-pastel-100 hover:text-white transition"
-              >
-                Troca e Reembolso
-              </NuxtLink>
-            </li>
-            <li>
-              <a href="#" class="text-pastel-100 hover:text-white transition">
-                Contato
-              </a>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="text-lg font-bold mb-4">Atendimento</h3>
-          <ul class="space-y-2 text-sm text-pastel-100">
+        <div class="lg:col-span-3">
+          <h4
+            class="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-slate-300"
+          >
+            Atendimento
+          </h4>
+          <ul class="space-y-3 text-sm text-slate-300">
             <li class="flex items-center gap-2">
-              <Icon name="phone" size="16" />
-              <span>1800-FARMACIA</span>
+              <Icon name="phone" size="16" /><span>0800 123 4567</span>
             </li>
             <li class="flex items-center gap-2">
-              <Icon name="email" size="16" />
-              <span>contato@pillsparadise.com</span>
+              <Icon name="email" size="16" /><span
+                >suporte@pillsparadise.com</span
+              >
             </li>
             <li class="flex items-center gap-2">
-              <Icon name="clock" size="16" />
-              <span>Seg-Sex: 9h às 19h</span>
+              <Icon name="clock" size="16" /><span>Seg a Sab, 08h as 22h</span>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="text-lg font-bold mb-4">Siga-nos</h3>
-          <div class="flex gap-4">
-            <a
-              href="#"
-              class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-pastel-100 transition hover:bg-white/20 hover:text-white"
-              aria-label="Facebook"
-            >
-              <Icon name="facebook" size="18" />
-            </a>
-            <a
-              href="#"
-              class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-pastel-100 transition hover:bg-white/20 hover:text-white"
-              aria-label="Instagram"
-            >
-              <Icon name="instagram" size="18" />
-            </a>
-            <a
-              href="#"
-              class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-pastel-100 transition hover:bg-white/20 hover:text-white"
-              aria-label="Twitter"
-            >
-              <Icon name="twitter" size="18" />
-            </a>
+        <div class="lg:col-span-3">
+          <h4
+            class="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-slate-300"
+          >
+            Confianca
+          </h4>
+          <div
+            class="space-y-2 rounded-2xl border border-[#1f4464] bg-[#12395b] p-4 text-sm text-slate-200"
+          >
+            <p class="flex items-center gap-2">
+              <Icon name="shield-check" size="16" /><span
+                >Checkout criptografado</span
+              >
+            </p>
+            <p class="flex items-center gap-2">
+              <Icon name="truck" size="16" /><span>Entrega rastreavel</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <Icon name="package-variant" size="16" /><span
+                >Curadoria profissional</span
+              >
+            </p>
           </div>
         </div>
       </div>
 
-      <hr class="border-pastel-600 mb-6" />
-
-      <div class="text-center text-pastel-200 text-sm">
-        <p>&copy; 2026 Pills Paradise. Todos os direitos reservados.</p>
-        <p class="mt-2 flex items-center justify-center gap-2 text-xs">
-          <Icon name="shield-check" size="14" />
-          <span>Consulte sempre um profissional de saúde qualificado.</span>
+      <div
+        class="mt-10 flex flex-col gap-3 border-t border-[#1f4464] pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p>© 2026 Pills Paradise. Todos os direitos reservados.</p>
+        <p>
+          Consulte sempre um profissional de saude qualificado antes do uso de
+          medicamentos.
         </p>
       </div>
     </div>
   </footer>
 </template>
+
+<style scoped>
+.footer-link {
+  color: #d9e7f4;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #5eead4;
+}
+</style>

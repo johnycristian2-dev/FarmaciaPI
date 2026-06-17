@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="produto-page mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <div v-if="produto" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
       <div
         class="bg-gradient-to-br from-slate-50 via-white to-pastel-100 rounded-2xl p-10 flex items-center justify-center h-96"
@@ -40,6 +40,12 @@
           >
             {{ produto.categoria }}
           </span>
+          <span
+            v-if="produto.exigeReceita"
+            class="ml-2 inline-block rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-800"
+          >
+            Receita obrigatória
+          </span>
         </div>
       </div>
 
@@ -51,9 +57,14 @@
             {{ produto.nome }}
           </h1>
           <div class="flex items-center gap-4 mb-4">
-            <div class="flex text-yellow-400 text-2xl">
+            <div class="flex text-yellow-400">
               <span v-for="i in 5" :key="i">
-                {{ i <= Math.round(produto.rating) ? '⭐' : '☆' }}
+                <Icon
+                  :name="
+                    i <= Math.round(produto.rating) ? 'star' : 'star-outline'
+                  "
+                  size="22"
+                />
               </span>
             </div>
             <span class="text-pastel-700 font-semibold">
@@ -66,10 +77,21 @@
         <!-- Descrição -->
         <div>
           <p class="text-lg text-pastel-700 mb-4">{{ produto.descricao }}</p>
-          <div class="bg-pastel-50 p-4 rounded-lg border-l-4 border-pastel-500">
+          <div
+            class="p-4 rounded-lg border-l-4"
+            :class="
+              produto.exigeReceita
+                ? 'bg-amber-50 border-amber-500'
+                : 'bg-pastel-50 border-pastel-500'
+            "
+          >
             <p class="flex items-start gap-2 text-pastel-700 text-sm">
               <Icon name="information" size="18" class="mt-0.5 flex-shrink-0" />
-              <span>
+              <span v-if="produto.exigeReceita">
+                Este medicamento exige receita médica. Envie o documento no
+                checkout para a equipe validar antes da separação.
+              </span>
+              <span v-else>
                 Este medicamento não necessita de prescrição médica, mas
                 consulte um profissional se tiver dúvidas.
               </span>
@@ -256,7 +278,12 @@
             </div>
             <div class="flex justify-center text-yellow-400 mb-2">
               <span v-for="i in 5" :key="i">
-                {{ i <= Math.round(mediaAvaliacao) ? '⭐' : '☆' }}
+                <Icon
+                  :name="
+                    i <= Math.round(mediaAvaliacao) ? 'star' : 'star-outline'
+                  "
+                  size="18"
+                />
               </span>
             </div>
             <p class="text-pastel-700 text-sm">
@@ -271,7 +298,7 @@
               :key="rating"
               class="flex items-center gap-2"
             >
-              <span class="text-sm w-6">{{ rating }}⭐</span>
+              <span class="text-sm w-6">{{ rating }}</span>
               <div class="flex-1 bg-pastel-200 rounded-full h-2">
                 <div
                   class="bg-yellow-400 h-full rounded-full"
@@ -291,7 +318,7 @@
             @click="mostraFormularioAvaliacao = !mostraFormularioAvaliacao"
             class="w-full mt-6 bg-pastel-500 hover:bg-pastel-600 text-white font-bold py-2 rounded-lg transition"
           >
-            ✍️ Deixar Avaliação
+            Deixar avaliação
           </button>
         </div>
 
@@ -327,10 +354,10 @@
                   :key="i"
                   type="button"
                   @click="formularioAvaliacao.rating = i"
-                  class="text-4xl transition hover:scale-110"
+                  class="transition hover:scale-110"
                   :class="{ 'opacity-50': i > formularioAvaliacao.rating }"
                 >
-                  ⭐
+                  <Icon name="star" size="28" class="text-yellow-400" />
                 </button>
               </div>
             </div>
@@ -397,7 +424,10 @@
                 </div>
                 <div class="text-yellow-400">
                   <span v-for="i in 5" :key="i">
-                    {{ i <= avaliacao.rating ? '⭐' : '☆' }}
+                    <Icon
+                      :name="i <= avaliacao.rating ? 'star' : 'star-outline'"
+                      size="16"
+                    />
                   </span>
                 </div>
               </div>
@@ -657,7 +687,7 @@ const enviarAvaliacao = async () => {
     try {
       await adicionarAvaliacao(produto.value.id, {
         ...formularioAvaliacao.value,
-        avatar: '👤',
+        avatar: 'U',
       })
       formularioAvaliacao.value = {
         usuario: '',
@@ -666,7 +696,7 @@ const enviarAvaliacao = async () => {
         comentario: '',
       }
       mostraFormularioAvaliacao.value = false
-      alert('Avaliação enviada com sucesso! 🎉')
+      alert('Avaliação enviada com sucesso.')
     } catch (e: any) {
       alert(e?.data?.message || e?.message || 'Erro ao enviar avaliação')
     }
@@ -707,3 +737,60 @@ watch(
   { immediate: true },
 )
 </script>
+
+<style scoped>
+.produto-page {
+  animation: revealProduct 0.55s ease both;
+}
+
+.produto-page :deep(.bg-pastel-50),
+.produto-page :deep(.bg-pastel-100),
+.produto-page :deep(.bg-pastel-200),
+.produto-page :deep(.bg-pastel-300) {
+  background-color: #f4f8f5 !important;
+}
+
+.produto-page :deep(.bg-white) {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 45px -34px rgba(15, 23, 42, 0.35);
+}
+
+.produto-page :deep(.text-pastel-900) {
+  color: #111827 !important;
+}
+
+.produto-page :deep(.text-pastel-800),
+.produto-page :deep(.text-pastel-700),
+.produto-page :deep(.text-pastel-600) {
+  color: #374151 !important;
+}
+
+.produto-page :deep(.from-pastel-500),
+.produto-page :deep(.from-pastel-600) {
+  --tw-gradient-from: #047857 var(--tw-gradient-from-position) !important;
+}
+
+.produto-page :deep(.to-pastel-600),
+.produto-page :deep(.to-pastel-700) {
+  --tw-gradient-to: #065f46 var(--tw-gradient-to-position) !important;
+}
+
+.produto-page :deep(button) {
+  transition: all 0.2s ease;
+}
+
+.produto-page :deep(button:hover:not(:disabled)) {
+  transform: translateY(-1px);
+}
+
+@keyframes revealProduct {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

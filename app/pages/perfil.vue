@@ -6,7 +6,11 @@
         class="bg-gradient-to-r from-pastel-200 to-pastel-300 rounded-2xl p-8"
       >
         <div class="flex items-center gap-6">
-          <div class="text-8xl">👤</div>
+          <div
+            class="h-20 w-20 rounded-full bg-pastel-100 border border-pastel-300 flex items-center justify-center text-pastel-700 text-3xl font-semibold"
+          >
+            {{ usuario.name?.charAt(0)?.toUpperCase() || 'U' }}
+          </div>
           <div>
             <h1 class="text-4xl font-bold text-pastel-900">
               {{ usuario.name }}
@@ -42,14 +46,14 @@
           class="bg-white rounded-xl shadow-md p-6 border-l-4 border-pastel-500"
         >
           <p class="text-pastel-600 text-sm mb-1">Conta</p>
-          <p class="text-sm text-pastel-700">✅ Ativa</p>
+          <p class="text-sm text-pastel-700">Ativa</p>
         </div>
       </div>
 
       <!-- Endereço Principal -->
       <div class="bg-white rounded-xl shadow-md p-6">
         <h2 class="text-2xl font-bold text-pastel-900 mb-4">
-          📍 Endereço Principal
+          Endereço principal
         </h2>
         <div
           v-if="usuario.enderecoPrincipal"
@@ -78,13 +82,13 @@
           @click="mostraFormularioEdicao = !mostraFormularioEdicao"
           class="px-6 py-3 bg-pastel-500 hover:bg-pastel-600 text-white font-bold rounded-lg transition"
         >
-          ✏️ Editar Perfil
+          Editar perfil
         </button>
         <NuxtLink
           to="/pedidos"
           class="px-6 py-3 bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-bold rounded-lg transition"
         >
-          📦 Ver Pedidos
+          Ver pedidos
         </NuxtLink>
       </div>
 
@@ -134,7 +138,6 @@
 
     <!-- Não autenticado -->
     <div v-else class="text-center py-12">
-      <div class="text-6xl mb-4">🔐</div>
       <h1 class="text-3xl font-bold text-pastel-700 mb-2">Acesso Restrito</h1>
       <p class="text-pastel-600 mb-6">
         Você precisa estar autenticado para ver seu perfil.
@@ -177,7 +180,7 @@ const salvarPerfil = () => {
     telefone: formularioEdicao.value.telefone,
   })
   mostraFormularioEdicao.value = false
-  alert('Perfil atualizado com sucesso! ✅')
+  alert('Perfil atualizado com sucesso.')
 }
 
 onMounted(() => {

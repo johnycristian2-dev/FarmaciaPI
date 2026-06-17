@@ -1,6 +1,6 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <h1 class="text-4xl font-bold text-pastel-900 mb-8">📦 Meus Pedidos</h1>
+    <h1 class="text-4xl font-bold text-pastel-900 mb-8">Meus pedidos</h1>
 
     <div v-if="usuario">
       <div v-if="pedidosUsuario.length > 0" class="space-y-6">
@@ -29,22 +29,22 @@
                   <span
                     v-if="pedido.status === 'confirmado'"
                     class="text-blue-600"
-                    >✅ Confirmado</span
+                    >Confirmado</span
                   >
                   <span
                     v-else-if="pedido.status === 'processando'"
                     class="text-yellow-600"
-                    >⏳ Processando</span
+                    >Processando</span
                   >
                   <span
                     v-else-if="pedido.status === 'enviado'"
                     class="text-purple-600"
-                    >🚚 Enviado</span
+                    >Enviado</span
                   >
                   <span
                     v-else-if="pedido.status === 'entregue'"
                     class="text-green-600"
-                    >🎉 Entregue</span
+                    >Entregue</span
                   >
                 </p>
               </div>
@@ -58,6 +58,30 @@
           </div>
 
           <div class="p-6">
+            <div
+              v-if="
+                pedido.receitaStatus && pedido.receitaStatus !== 'nao_aplicavel'
+              "
+              class="mb-4 rounded-lg border p-4 text-sm"
+              :class="receitaStatusClass(pedido.receitaStatus)"
+            >
+              <p class="font-semibold">
+                Receita médica: {{ receitaStatusLabel(pedido.receitaStatus) }}
+              </p>
+              <p class="mt-1 opacity-90">
+                {{ receitaStatusMensagem(pedido.receitaStatus) }}
+              </p>
+              <a
+                v-if="pedido.receitaArquivoUrl"
+                :href="pedido.receitaArquivoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2 inline-block font-semibold underline underline-offset-2"
+              >
+                Ver receita enviada
+              </a>
+            </div>
+
             <!-- Itens -->
             <h4 class="font-bold text-pastel-900 mb-3">Itens do Pedido:</h4>
             <div class="space-y-2 mb-4">
@@ -76,7 +100,7 @@
             <!-- Endereço de Entrega -->
             <div class="bg-pastel-50 p-4 rounded-lg mb-4">
               <p class="font-semibold text-pastel-900 mb-2">
-                📍 Endereço de Entrega:
+                Endereço de entrega:
               </p>
               <p class="text-sm text-pastel-700">
                 {{ pedido.cliente.endereco }}, {{ pedido.cliente.numero }}
@@ -120,7 +144,7 @@
             <!-- Timeline de Status -->
             <div class="mb-4">
               <p class="font-bold text-pastel-900 mb-3">
-                📋 Acompanhamento do Pedido:
+                Acompanhamento do pedido:
               </p>
               <div class="relative flex items-center justify-between">
                 <!-- Linha de fundo -->
@@ -168,7 +192,7 @@
                 :to="`/pedido/${pedido.id}`"
                 class="flex-1 flex items-center justify-center gap-2 bg-pastel-500 hover:bg-pastel-600 text-white font-semibold py-2 rounded-lg transition text-sm"
               >
-                🖨️ Ver / Imprimir
+                Ver / Imprimir
               </NuxtLink>
               <button
                 v-if="pedido.codigoRastreamento"
@@ -178,11 +202,7 @@
                 "
                 class="flex-1 flex items-center justify-center gap-2 bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-semibold py-2 rounded-lg transition text-sm"
               >
-                {{
-                  mostraRastreamento === pedido.id
-                    ? '🔺 Ocultar'
-                    : '📍 Rastrear'
-                }}
+                {{ mostraRastreamento === pedido.id ? 'Ocultar' : 'Rastrear' }}
               </button>
             </div>
 
@@ -223,7 +243,7 @@
               class="mt-3 bg-blue-50 p-4 rounded-lg"
             >
               <p class="text-sm text-blue-700">
-                🚚 Código:
+                Código:
                 <span class="font-mono font-semibold">{{
                   pedido.codigoRastreamento
                 }}</span>
@@ -235,7 +255,6 @@
 
       <!-- Sem Pedidos -->
       <div v-else class="text-center py-16">
-        <div class="text-6xl mb-4">🛒</div>
         <h2 class="text-2xl font-bold text-pastel-700 mb-2">
           Nenhum pedido realizado
         </h2>
@@ -253,7 +272,6 @@
 
     <!-- Não Autenticado -->
     <div v-else class="text-center py-16">
-      <div class="text-6xl mb-4">🔐</div>
       <h1 class="text-3xl font-bold text-pastel-700 mb-2">Acesso Restrito</h1>
       <p class="text-pastel-600 mb-6">Faça login para ver seus pedidos.</p>
       <NuxtLink
@@ -303,10 +321,10 @@ onMounted(carregarPedidos)
 watch(() => usuario.value?.id, carregarPedidos)
 
 const etapasStatus = [
-  { valor: 'confirmado', rotulo: 'Confirmado', icone: '✅' },
-  { valor: 'processando', rotulo: 'Processando', icone: '⏳' },
-  { valor: 'enviado', rotulo: 'Enviado', icone: '🚚' },
-  { valor: 'entregue', rotulo: 'Entregue', icone: '🎉' },
+  { valor: 'confirmado', rotulo: 'Confirmado', icone: '1' },
+  { valor: 'processando', rotulo: 'Processando', icone: '2' },
+  { valor: 'enviado', rotulo: 'Enviado', icone: '3' },
+  { valor: 'entregue', rotulo: 'Entregue', icone: '4' },
 ]
 
 const ordemStatus: Record<string, number> = {
@@ -323,6 +341,39 @@ const etapaAtingida = (statusAtual: string, statusEtapa: string) => {
 const progressoStatus = (status: string) => {
   const indice = ordemStatus[status] ?? 0
   return `${(indice / 3) * 100}%`
+}
+
+const receitaStatusLabel = (status: string) => {
+  const labels: Record<string, string> = {
+    pendente: 'Pendente',
+    aprovada: 'Aprovada',
+    rejeitada: 'Rejeitada',
+  }
+
+  return labels[status] || status || 'Pendente'
+}
+
+const receitaStatusMensagem = (status: string) => {
+  const mensagens: Record<string, string> = {
+    pendente:
+      'A equipe gerente ainda precisa validar a receita antes do pedido avançar.',
+    aprovada:
+      'Receita validada pela gerencia. O pedido pode seguir normalmente.',
+    rejeitada:
+      'A receita foi reprovada. Entre em contato com a loja ou envie uma nova receita.',
+  }
+
+  return mensagens[status] || ''
+}
+
+const receitaStatusClass = (status: string) => {
+  const classes: Record<string, string> = {
+    pendente: 'border-amber-200 bg-amber-50 text-amber-900',
+    aprovada: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    rejeitada: 'border-red-200 bg-red-50 text-red-900',
+  }
+
+  return classes[status] || 'border-slate-200 bg-slate-50 text-slate-900'
 }
 
 const atualizarStatusPedido = async (pedidoId: number) => {

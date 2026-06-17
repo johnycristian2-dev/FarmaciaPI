@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <h1 class="text-4xl font-bold text-pastel-900 mb-12 text-center">
-      ℹ️ Sobre Pills Paradise
+      Sobre a Pills Paradise
     </h1>
 
     <!-- Missão, Visão e Valores -->
@@ -9,7 +9,6 @@
       <div
         class="bg-gradient-to-br from-pastel-100 to-pastel-200 rounded-xl p-8 shadow-lg"
       >
-        <div class="text-6xl text-pastel-600 mb-4">🎯</div>
         <h2 class="text-2xl font-bold text-pastel-900 mb-3">Nossa Missão</h2>
         <p class="text-pastel-700">
           Fornecer medicamentos de qualidade de forma acessível e segura,
@@ -20,7 +19,6 @@
       <div
         class="bg-gradient-to-br from-pastel-100 to-pastel-200 rounded-xl p-8 shadow-lg"
       >
-        <div class="text-6xl text-pastel-600 mb-4">👁️</div>
         <h2 class="text-2xl font-bold text-pastel-900 mb-3">Nossa Visão</h2>
         <p class="text-pastel-700">
           Ser a farmácia online mais confiável do Brasil, conhecida pela
@@ -31,7 +29,6 @@
       <div
         class="bg-gradient-to-br from-pastel-100 to-pastel-200 rounded-xl p-8 shadow-lg"
       >
-        <div class="text-6xl text-pastel-600 mb-4">❤️</div>
         <h2 class="text-2xl font-bold text-pastel-900 mb-3">Nossos Valores</h2>
         <p class="text-pastel-700">
           Ética, transparência, segurança, qualidade e compromisso com a saúde e
@@ -44,7 +41,7 @@
     <section class="bg-white rounded-xl shadow-md p-8 mb-16">
       <h2 class="text-3xl font-bold text-pastel-900 mb-6">Nossa História</h2>
       <p class="text-pastel-700 text-lg mb-4 leading-relaxed">
-        Fundada em 2020, Pills Paradise nasceu da preocupação com a
+        Fundada em 2026, Pills Paradise nasceu da preocupação com a
         acessibilidade e comodidade no acesso a medicamentos. O que começou como
         um pequeno projeto se transformou em uma plataforma de confiança para
         milhares de clientes.
@@ -65,7 +62,6 @@
         <div
           class="flex items-start gap-4 bg-pastel-50 p-6 rounded-lg hover:shadow-md transition"
         >
-          <div class="text-3xl flex-shrink-0 mt-1">✅</div>
           <div>
             <h3 class="font-bold text-pastel-900 text-lg mb-1">
               Produtos Verificados
@@ -80,7 +76,6 @@
         <div
           class="flex items-start gap-4 bg-pastel-50 p-6 rounded-lg hover:shadow-md transition"
         >
-          <div class="text-3xl flex-shrink-0 mt-1">✅</div>
           <div>
             <h3 class="font-bold text-pastel-900 text-lg mb-1">
               Entrega Rápida
@@ -95,7 +90,6 @@
         <div
           class="flex items-start gap-4 bg-pastel-50 p-6 rounded-lg hover:shadow-md transition"
         >
-          <div class="text-3xl flex-shrink-0 mt-1">✅</div>
           <div>
             <h3 class="font-bold text-pastel-900 text-lg mb-1">
               Atendimento 24/7
@@ -110,7 +104,6 @@
         <div
           class="flex items-start gap-4 bg-pastel-50 p-6 rounded-lg hover:shadow-md transition"
         >
-          <div class="text-3xl flex-shrink-0 mt-1">✅</div>
           <div>
             <h3 class="font-bold text-pastel-900 text-lg mb-1">
               Preços Competitivos
@@ -125,7 +118,6 @@
         <div
           class="flex items-start gap-4 bg-pastel-50 p-6 rounded-lg hover:shadow-md transition"
         >
-          <div class="text-3xl flex-shrink-0 mt-1">✅</div>
           <div>
             <h3 class="font-bold text-pastel-900 text-lg mb-1">
               Segurança Garantida
@@ -159,7 +151,7 @@
           <p class="text-pastel-800 font-semibold">Pedidos Entregues</p>
         </div>
         <div>
-          <p class="text-5xl font-bold text-pastel-600 mb-2">4.8⭐</p>
+          <p class="text-5xl font-bold text-pastel-600 mb-2">4.8/5</p>
           <p class="text-pastel-800 font-semibold">Avaliação Média</p>
         </div>
       </div>
@@ -220,8 +212,9 @@
             >
           </summary>
           <div class="px-6 pb-6 text-pastel-700">
-            Vendemos apenas medicamentos que não necessitam de receita médica.
-            Para controlados, você precisará fornecer uma receita válida.
+            Vendemos medicamentos com e sem exigência de receita. Para itens
+            controlados, você precisará enviar uma receita válida no checkout
+            para validação da equipe.
           </div>
         </details>
 
@@ -253,7 +246,6 @@
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
-          <div class="text-5xl text-pastel-600 mx-auto mb-4">☎️</div>
           <p class="text-pastel-700 font-semibold mb-1">Telefone</p>
           <a
             href="tel:1800-FARMACIA"
@@ -262,7 +254,6 @@
           >
         </div>
         <div>
-          <div class="text-5xl text-pastel-600 mx-auto mb-4">📧</div>
           <p class="text-pastel-700 font-semibold mb-1">Email</p>
           <a
             href="mailto:contato@pillsparadise.com"
@@ -271,7 +262,6 @@
           >
         </div>
         <div>
-          <div class="text-5xl text-pastel-600 mx-auto mb-4">🕒</div>
           <p class="text-pastel-700 font-semibold mb-1">Horário</p>
           <p class="text-pastel-600 font-bold">Seg-Sex 9h às 19h</p>
         </div>

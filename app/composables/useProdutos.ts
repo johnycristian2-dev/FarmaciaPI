@@ -20,6 +20,7 @@ export const useProdutos = () => {
       estoque: 45,
       rating: 4.5,
       recomendacoes: 128,
+      exigeReceita: false,
     },
     {
       id: 2,
@@ -33,6 +34,7 @@ export const useProdutos = () => {
       estoque: 60,
       rating: 4.8,
       recomendacoes: 215,
+      exigeReceita: false,
     },
     {
       id: 3,
@@ -46,6 +48,7 @@ export const useProdutos = () => {
       estoque: 38,
       rating: 4.6,
       recomendacoes: 342,
+      exigeReceita: false,
     },
     {
       id: 4,
@@ -59,6 +62,7 @@ export const useProdutos = () => {
       estoque: 52,
       rating: 4.7,
       recomendacoes: 189,
+      exigeReceita: false,
     },
     {
       id: 5,
@@ -72,6 +76,7 @@ export const useProdutos = () => {
       estoque: 41,
       rating: 4.4,
       recomendacoes: 156,
+      exigeReceita: false,
     },
     {
       id: 6,
@@ -85,6 +90,7 @@ export const useProdutos = () => {
       estoque: 35,
       rating: 4.9,
       recomendacoes: 298,
+      exigeReceita: false,
     },
     {
       id: 7,
@@ -98,6 +104,7 @@ export const useProdutos = () => {
       estoque: 50,
       rating: 4.7,
       recomendacoes: 267,
+      exigeReceita: false,
     },
     {
       id: 8,
@@ -111,6 +118,7 @@ export const useProdutos = () => {
       estoque: 72,
       rating: 4.8,
       recomendacoes: 421,
+      exigeReceita: false,
     },
   ])
 

@@ -1,5 +1,7 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <div
+    class="gerente-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8"
+  >
     <section
       class="bg-gradient-to-r from-pastel-700 to-pastel-800 text-white rounded-2xl p-6"
     >
@@ -203,6 +205,12 @@
         <label
           class="flex items-center gap-2 px-3 py-2 rounded-lg border border-pastel-300"
         >
+          <input v-model="formProduto.exigeReceita" type="checkbox" />
+          Exige receita
+        </label>
+        <label
+          class="flex items-center gap-2 px-3 py-2 rounded-lg border border-pastel-300"
+        >
           <input v-model="formProduto.ativo" type="checkbox" />
           Ativo
         </label>
@@ -246,6 +254,12 @@
                     </p>
                     <p class="text-xs text-pastel-600">
                       {{ produto.categoria }}
+                    </p>
+                    <p
+                      v-if="produto.exigeReceita"
+                      class="text-xs font-semibold text-amber-700"
+                    >
+                      Receita obrigatória
                     </p>
                   </div>
                 </div>
@@ -314,7 +328,28 @@
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-2 mb-3">
+          <div
+            v-if="
+              pedido.receitaStatus !== 'nao_aplicavel' ||
+              pedido.receitaArquivoUrl
+            "
+            class="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900"
+          >
+            <p class="font-semibold">
+              Receita médica: {{ receitaStatusLabel(pedido.receitaStatus) }}
+            </p>
+            <a
+              v-if="pedido.receitaArquivoUrl"
+              :href="pedido.receitaArquivoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1 inline-block font-semibold underline"
+            >
+              Abrir receita enviada
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-2 mb-3">
             <select
               v-model="pedidoDraft[pedido.id].status"
               class="px-3 py-2 rounded-lg border border-pastel-300"
@@ -324,6 +359,16 @@
               <option value="enviado">Enviado</option>
               <option value="entregue">Entregue</option>
               <option value="cancelado">Cancelado</option>
+            </select>
+            <select
+              v-model="pedidoDraft[pedido.id].receitaStatus"
+              :disabled="pedido.receitaStatus === 'nao_aplicavel'"
+              class="px-3 py-2 rounded-lg border border-pastel-300 disabled:bg-slate-100 disabled:text-slate-500"
+            >
+              <option value="nao_aplicavel">Sem receita</option>
+              <option value="pendente">Receita pendente</option>
+              <option value="aprovada">Receita aprovada</option>
+              <option value="rejeitada">Receita rejeitada</option>
             </select>
             <input
               v-model.number="pedidoDraft[pedido.id].subtotal"
@@ -410,6 +455,7 @@ const formProduto = ref<any>({
   estoque: 0,
   rating: 0,
   recomendacoes: 0,
+  exigeReceita: false,
   ativo: true,
 })
 const enviandoImagens = ref(false)
@@ -445,6 +491,17 @@ const onImageError = (event: Event) => {
   target.src = getDefaultProductImage()
 }
 
+const receitaStatusLabel = (status: string) => {
+  const labels: Record<string, string> = {
+    nao_aplicavel: 'Nao se aplica',
+    pendente: 'Pendente',
+    aprovada: 'Aprovada',
+    rejeitada: 'Rejeitada',
+  }
+
+  return labels[status] || status
+}
+
 const limparFormularioProduto = () => {
   formProduto.value = {
     id: null,
@@ -459,6 +516,7 @@ const limparFormularioProduto = () => {
     estoque: 0,
     rating: 0,
     recomendacoes: 0,
+    exigeReceita: false,
     ativo: true,
   }
 }
@@ -601,6 +659,7 @@ const carregarPedidosGerente = async () => {
     (acc: Record<number, any>, item: any) => {
       acc[item.id] = {
         status: item.status,
+        receitaStatus: item.receitaStatus || 'nao_aplicavel',
         subtotal: Number(item.subtotal || 0),
         frete: Number(item.frete || 0),
         desconto: Number(item.desconto || 0),
@@ -641,3 +700,41 @@ onMounted(async () => {
   await carregarPedidosGerente()
 })
 </script>
+
+<style scoped>
+.gerente-page {
+  animation: revealManager 0.55s ease both;
+}
+
+.gerente-page :deep(.bg-white) {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 22px 52px -38px rgba(15, 23, 42, 0.35);
+}
+
+.gerente-page :deep(.bg-pastel-50),
+.gerente-page :deep(.bg-pastel-100),
+.gerente-page :deep(.bg-pastel-200) {
+  background-color: #f4f8f5 !important;
+}
+
+.gerente-page :deep(.text-pastel-900) {
+  color: #0f172a !important;
+}
+
+.gerente-page :deep(.text-pastel-800),
+.gerente-page :deep(.text-pastel-700),
+.gerente-page :deep(.text-pastel-600) {
+  color: #334155 !important;
+}
+
+@keyframes revealManager {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

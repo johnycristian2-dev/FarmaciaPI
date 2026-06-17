@@ -32,6 +32,7 @@ model Produto {
   estoque      Int
   rating       Float    @default(0)
   recomendacoes Int     @default(0)
+  exigeReceita Boolean  @default(false)
   ativo        Boolean  @default(true)
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
@@ -42,6 +43,10 @@ model Pedido {
   usuarioId          Int
   usuario            Usuario      @relation(fields: [usuarioId], references: [id])
   status             String       @default("confirmado")
+  receitaArquivoUrl  String?
+  receitaStatus      String       @default("nao_aplicavel")
+  receitaEnviadaEm   DateTime?
+  receitaValidadaEm  DateTime?
   clienteNome        String
   clienteEmail       String
   clienteTelefone    String?

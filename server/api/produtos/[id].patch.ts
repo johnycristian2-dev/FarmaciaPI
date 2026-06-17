@@ -57,6 +57,10 @@ export default defineEventHandler(async (event) => {
       body?.recomendacoes !== undefined
         ? Number(body.recomendacoes)
         : undefined,
+    exigeReceita:
+      body?.exigeReceita !== undefined
+        ? body.exigeReceita === true || body.exigeReceita === 'true'
+        : undefined,
     ativo: body?.ativo !== undefined ? Boolean(body.ativo) : undefined,
   }
 

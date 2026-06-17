@@ -1,17 +1,21 @@
 <template>
   <div
-    class="min-h-screen flex items-center justify-center bg-gradient-to-br from-pastel-100 to-pastel-300 py-12 px-4"
+    class="min-h-screen flex items-center justify-center bg-slate-100 py-12 px-4"
   >
     <div class="w-full max-w-md">
       <!-- Card -->
-      <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div
+        class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden"
+      >
         <!-- Header -->
-        <div
-          class="bg-gradient-to-r from-pastel-500 to-pastel-600 p-8 text-center"
-        >
-          <div class="text-5xl mb-4">💊</div>
-          <h1 class="text-3xl font-bold text-white">Pills Paradise</h1>
-          <p class="text-pastel-100 mt-2">Criar sua conta</p>
+        <div class="bg-slate-900 p-8 text-center">
+          <p class="text-xs uppercase tracking-[0.2em] text-slate-300">
+            Cadastro
+          </p>
+          <h1 class="text-3xl font-bold text-white mt-2">Pills Paradise</h1>
+          <p class="text-slate-300 mt-2">
+            Crie sua conta para comprar com segurança
+          </p>
         </div>
 
         <!-- Conteúdo -->
@@ -119,7 +123,7 @@
             <button
               type="submit"
               :disabled="carregando"
-              class="w-full bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 disabled:opacity-50 text-white font-bold py-3 rounded-lg transition transform hover:scale-105"
+              class="w-full bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold py-3 rounded-lg transition"
             >
               {{ carregando ? 'Criando conta...' : 'Criar Conta' }}
             </button>
@@ -149,8 +153,8 @@
       </div>
 
       <!-- Footer -->
-      <div class="mt-6 text-center text-pastel-700 text-sm">
-        <p>💊 Pills Paradise - Sua farmácia online</p>
+      <div class="mt-6 text-center text-slate-600 text-sm">
+        <p>Pills Paradise - Sua farmácia online</p>
       </div>
     </div>
   </div>

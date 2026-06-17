@@ -1,59 +1,105 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <section class="pp-enter rounded-3xl overflow-hidden border border-[#cfe1f0] bg-gradient-to-r from-[#0f2d4a] via-[#1a4d79] to-[#1f7ae0] text-white p-8 md:p-12 mb-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        <div>
-          <p class="uppercase tracking-[0.2em] text-xs text-[#b4d8ff] mb-3">Farmacia digital</p>
-          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-            Cuidado confiavel, entrega rapida e compra simples
-          </h1>
-          <p class="text-[#d2e8ff] max-w-xl mb-6">
-            Compre medicamentos e itens de saude com previsao de entrega por CEP,
-            acompanhamento de pedidos e suporte especializado.
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section
+      class="hero-shell relative overflow-hidden rounded-[2rem] border border-emerald-100 bg-white px-6 py-12 shadow-[0_35px_80px_-35px_rgba(15,23,42,0.4)] md:px-10 md:py-16"
+    >
+      <div class="hero-mesh absolute inset-0"></div>
+      <div class="relative grid items-center gap-8 lg:grid-cols-2">
+        <div class="space-y-6 reveal-up">
+          <p
+            class="inline-flex rounded-full border border-teal-200 bg-teal-50 px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-teal-800"
+          >
+            ENTREGA RAPIDA E SEGURA
           </p>
-          <div class="flex flex-wrap gap-3">
-            <button @click="scrollToCatalogo" class="px-6 py-3 rounded-xl bg-white text-[#0f2d4a] font-bold hover:bg-[#e8f4ff] transition">
-              Explorar catalogo
+          <h1
+            class="text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl"
+          >
+            Sua farmácia online com experiência de marketplace premium
+          </h1>
+          <p class="max-w-xl text-base leading-7 text-slate-600 md:text-lg">
+            Compre medicamentos e itens de cuidado pessoal com curadoria,
+            navegação intuitiva e transparência total em preço, frete e prazo.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              @click="scrollToCatalogo"
+              class="hero-cta inline-flex items-center gap-2 rounded-full bg-[#12395b] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0f2e49]"
+            >
+              <Icon name="shopping" size="18" />
+              <span>Explorar catálogo</span>
             </button>
-            <NuxtLink to="/checkout" class="px-6 py-3 rounded-xl bg-[#00a67e] text-white font-bold hover:bg-[#008f6c] transition">
-              Finalizar compra
+            <NuxtLink
+              to="/sobre"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:border-teal-300 hover:text-teal-700"
+            >
+              <Icon name="information" size="18" />
+              <span>Conhecer a loja</span>
             </NuxtLink>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
-            <p class="text-2xl font-extrabold">+{{ produtos.length }}</p>
-            <p class="text-sm text-[#d2e8ff]">Produtos ativos</p>
+        <div class="grid gap-4 reveal-up" style="animation-delay: 0.12s">
+          <div
+            class="rounded-3xl border border-slate-200 bg-[#12395b] p-6 text-white"
+          >
+            <p class="text-xs uppercase tracking-[0.14em] text-slate-300">
+              Pedidos processados
+            </p>
+            <p class="mt-2 text-4xl font-extrabold">+12.500</p>
+            <p class="mt-2 text-sm text-slate-300">
+              Crescimento de 31% no último trimestre
+            </p>
           </div>
-          <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
-            <p class="text-2xl font-extrabold">24h</p>
-            <p class="text-sm text-[#d2e8ff]">Janela de envio</p>
-          </div>
-          <div class="rounded-2xl bg-white/10 border border-white/20 p-4 col-span-2">
-            <p class="text-sm text-[#d2e8ff]">Compra protegida, notificacoes por email e status do pedido em tempo real.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <p class="text-xs uppercase tracking-[0.1em] text-slate-500">
+                Prazo medio
+              </p>
+              <p class="mt-1 text-2xl font-bold text-slate-900">24h</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <p class="text-xs uppercase tracking-[0.1em] text-slate-500">
+                Avaliacao
+              </p>
+              <p class="mt-1 text-2xl font-bold text-slate-900">4.9/5</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="pp-surface rounded-2xl p-5 mb-8 pp-enter">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-sm font-semibold text-[#36506a] mb-2">Buscar</label>
+    <section
+      class="filter-shell mt-10 overflow-hidden rounded-[2rem] border border-teal-100/70 bg-gradient-to-r from-white to-sky-50/35 p-4 shadow-[0_30px_70px_-44px_rgba(15,23,42,0.42)] md:p-6"
+    >
+      <div class="filter-glow"></div>
+      <div
+        class="relative grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto] xl:items-end"
+      >
+        <div class="filter-field" style="animation-delay: 0.02s">
+          <label
+            class="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600"
+          >
+            <Icon name="magnify" size="14" />
+            <span>Buscar</span>
+          </label>
           <input
             v-model="buscaTermo"
             type="text"
-            placeholder="Ex: dipirona, vitamina, dor"
-            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+            placeholder="Digite o nome do medicamento"
+            class="field-input w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none"
           />
         </div>
 
-        <div>
-          <label class="block text-sm font-semibold text-[#36506a] mb-2">Categoria</label>
+        <div class="filter-field" style="animation-delay: 0.08s">
+          <label
+            class="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600"
+          >
+            <Icon name="tag" size="14" />
+            <span>Categoria</span>
+          </label>
           <select
             v-model="categoriaAtiva"
-            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+            class="field-input w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none"
           >
             <option value="">Todas as categorias</option>
             <option v-for="cat in categorias" :key="cat" :value="cat">
@@ -62,11 +108,16 @@
           </select>
         </div>
 
-        <div>
-          <label class="block text-sm font-semibold text-[#36506a] mb-2">Ordenar por</label>
+        <div class="filter-field" style="animation-delay: 0.14s">
+          <label
+            class="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600"
+          >
+            <Icon name="sort" size="14" />
+            <span>Ordenar</span>
+          </label>
           <select
             v-model="ordenacao"
-            class="w-full px-4 py-2.5 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl text-[#12263a] pp-ring-focus"
+            class="field-input w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 outline-none"
           >
             <option value="nome">Nome</option>
             <option value="preco-asc">Menor preco</option>
@@ -76,67 +127,116 @@
             <option value="melhor-avaliados">Melhor avaliados</option>
           </select>
         </div>
+
+        <div class="filter-field xl:pb-[1px]" style="animation-delay: 0.2s">
+          <button
+            @click="limparFiltros"
+            class="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-teal-300 hover:text-teal-700 md:w-auto"
+          >
+            <Icon name="filter-remove" size="16" />
+            <span>Limpar filtros</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="relative mt-4 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-3 text-xs text-slate-500"
+      >
+        <p>
+          <strong class="text-slate-700">{{ produtosFiltrados.length }}</strong>
+          itens no resultado atual
+        </p>
+        <span
+          class="rounded-full bg-teal-100 px-3 py-1 font-semibold text-teal-800"
+        >
+          Busca em tempo real
+        </span>
       </div>
     </section>
 
-    <section ref="catalogoRef" class="pp-enter">
+    <section ref="catalogoRef" class="mt-10">
       <div v-if="produtosFiltrados.length > 0">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-          <h2 class="text-3xl font-bold text-[#12263a]">Catalogo de Medicamentos</h2>
-          <p class="text-sm text-[#5d738b]">{{ produtosFiltrados.length }} resultado(s) encontrados</p>
+        <div class="mb-6 flex items-end justify-between gap-3">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+              Catálogo de medicamentos
+            </h2>
+            <p class="text-sm text-slate-500">
+              {{ produtosFiltrados.length }} itens encontrados
+            </p>
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div
+          class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
           <ProdutoCard
-            v-for="produto in produtosFiltrados"
+            v-for="(produto, index) in produtosFiltrados"
             :key="produto.id"
             :produto="produto"
+            :delay-ms="(index % 8) * 45"
           />
         </div>
       </div>
-
-      <div v-else class="pp-surface rounded-2xl text-center py-14 px-4">
-        <div class="text-7xl mb-3">🔎</div>
-        <h3 class="text-2xl font-bold text-[#193650] mb-2">Nenhum produto encontrado</h3>
-        <p class="text-[#5d738b] mb-6">Ajuste sua busca ou remova filtros para visualizar mais itens.</p>
-        <button @click="limparFiltros" class="px-6 py-3 rounded-xl bg-[#1f7ae0] hover:bg-[#125fba] text-white font-bold transition">
+      <div v-else class="surface-panel rounded-3xl p-10 text-center">
+        <h3 class="text-2xl font-bold text-slate-800">
+          Nenhum produto encontrado
+        </h3>
+        <p class="mt-2 text-slate-600">
+          Ajuste os filtros ou use outro termo de busca.
+        </p>
+        <button
+          @click="limparFiltros"
+          class="mt-5 rounded-full bg-[#12395b] px-6 py-2.5 font-semibold text-white transition hover:bg-[#0f2e49]"
+        >
           Limpar filtros
         </button>
       </div>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12">
-      <div class="pp-surface rounded-2xl p-5">
-        <p class="text-2xl mb-2">🚚</p>
-        <h3 class="font-bold text-[#12263a] mb-1">Entrega inteligente</h3>
-        <p class="text-sm text-[#5d738b]">Calculo dinamico de frete com previsao por CEP e regiao.</p>
-      </div>
-      <div class="pp-surface rounded-2xl p-5">
-        <p class="text-2xl mb-2">🔒</p>
-        <h3 class="font-bold text-[#12263a] mb-1">Checkout seguro</h3>
-        <p class="text-sm text-[#5d738b]">Fluxo de compra com salvamento de endereco e pagamento favorito.</p>
-      </div>
-      <div class="pp-surface rounded-2xl p-5">
-        <p class="text-2xl mb-2">📦</p>
-        <h3 class="font-bold text-[#12263a] mb-1">Rastreio transparente</h3>
-        <p class="text-sm text-[#5d738b]">Acompanhe status e historico dos pedidos em tempo real.</p>
-      </div>
+    <section
+      class="mt-16 grid gap-4 border-t border-slate-200 pt-10 md:grid-cols-3"
+    >
+      <article class="surface-panel rounded-2xl p-5">
+        <h3 class="text-xl font-bold text-slate-900">Entrega inteligente</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Simulacao regional de frete e prazo com rastreio de pedido em tempo
+          real.
+        </p>
+      </article>
+      <article
+        class="surface-panel rounded-2xl p-5"
+        style="animation-delay: 0.08s"
+      >
+        <h3 class="text-xl font-bold text-slate-900">Catálogo verificado</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Produtos com informacoes claras, imagens confiaveis e avaliação de
+          clientes.
+        </p>
+      </article>
+      <article
+        class="surface-panel rounded-2xl p-5"
+        style="animation-delay: 0.16s"
+      >
+        <h3 class="text-xl font-bold text-slate-900">Checkout seguro</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Fluxo otimizado com CEP automático, resumo transparente e confirmação
+          imediata.
+        </p>
+      </article>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useProdutos } from '~/composables/useProdutos'
-import { useCarrinho } from '~/composables/useCarrinho'
 import { useAvaliacoes } from '~/composables/useAvaliacoes'
 
 const route = useRoute()
 const { produtos, getCategorias, buscarProdutos, carregarProdutos } =
   useProdutos()
-const { adicionarAoCarrinho } = useCarrinho()
 const { carregarMediasGlobais, mediaAvaliacao } = useAvaliacoes()
 
-const categorias = computed(() => getCategorias())
+const categorias = getCategorias()
 const buscaTermo = ref((route.query.busca as string) || '')
 const categoriaAtiva = ref('')
 const ordenacao = ref('nome')
@@ -207,3 +307,113 @@ onMounted(async () => {
   }
 })
 </script>
+
+<style scoped>
+.hero-shell {
+  animation: heroRise 0.7s ease both;
+}
+
+.filter-shell {
+  position: relative;
+  animation: filterRise 0.55s ease both;
+}
+
+.filter-glow {
+  position: absolute;
+  right: 4%;
+  top: -36px;
+  height: 90px;
+  width: 200px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.2), transparent 70%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.filter-field {
+  animation: fieldRise 0.45s ease both;
+}
+
+.field-input {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+  transform: translateY(-1px);
+}
+
+.hero-cta {
+  animation: ctaPulse 3.2s ease-in-out infinite;
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(15, 118, 110, 0.14),
+      transparent 38%
+    ),
+    radial-gradient(circle at 84% 10%, rgba(15, 23, 42, 0.08), transparent 40%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.95), rgba(247, 250, 248, 0.9));
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ctaPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(15, 23, 42, 0.08);
+  }
+}
+
+@keyframes filterRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fieldRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta,
+  .filter-shell,
+  .filter-field {
+    animation: none;
+  }
+
+  .field-input {
+    transition: none;
+  }
+}
+</style>

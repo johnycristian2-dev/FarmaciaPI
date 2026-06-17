@@ -7,7 +7,7 @@ export const appConfig = {
   // Informações da Farmácia
   farmacia: {
     nome: 'Pills Paradise',
-    logo: '💊',
+    logo: 'PP',
     descricao: 'Sua farmácia online de confiança',
     tagline: 'Medicamentos de qualidade com segurança garantida',
   },

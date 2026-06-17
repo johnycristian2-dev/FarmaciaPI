@@ -39,6 +39,7 @@ export default defineEventHandler(async (event) => {
     vendas: Number(body?.vendas || 0),
     rating: Number(body?.rating || 0),
     recomendacoes: Number(body?.recomendacoes || 0),
+    exigeReceita: body?.exigeReceita === true || body?.exigeReceita === 'true',
     ativo: body?.ativo !== false,
   }
 

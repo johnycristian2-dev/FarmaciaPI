@@ -18,7 +18,7 @@ export const useChat = () => {
           id: '1',
           role: 'assistant',
           content:
-            'Olá! 👋 Bem-vindo à Pills Paradise. Como posso ajudar você hoje? Estou aqui para responder dúvidas sobre pedidos, produtos e entrega.',
+            'Olá! Bem-vindo à Pills Paradise. Como posso ajudar você hoje? Estou aqui para responder dúvidas sobre pedidos, produtos e entrega.',
           timestamp: new Date(),
         },
       ]

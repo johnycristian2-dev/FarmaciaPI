@@ -1,10 +1,7 @@
 <template>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="text-center mb-8">
-      <div class="text-8xl text-green-500 mx-auto mb-6">✅</div>
-      <h1 class="text-4xl font-bold text-pastel-900 mb-2">
-        Compra Confirmada! 🎉
-      </h1>
+      <h1 class="text-4xl font-bold text-pastel-900 mb-2">Compra confirmada</h1>
       <p class="text-xl text-pastel-700 mb-4">
         Obrigado por comprar na Pills Paradise
       </p>
@@ -38,7 +35,7 @@
       <h2
         class="text-2xl font-bold text-pastel-900 mb-6 flex items-center gap-2"
       >
-        ℹ️ Próximas Etapas
+        Próximas etapas
       </h2>
       <div class="space-y-4">
         <div class="flex items-start gap-4">
@@ -110,7 +107,6 @@
     <!-- Dicas -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
       <div class="bg-pastel-50 rounded-lg p-6 border-l-4 border-pastel-500">
-        <div class="text-4xl text-pastel-600 mb-3">📧</div>
         <h3 class="font-semibold text-pastel-900 mb-2">Email de Confirmação</h3>
         <p class="text-pastel-700 text-sm">
           Um email com detalhes do seu pedido foi enviado. Verifique sua caixa
@@ -119,7 +115,6 @@
       </div>
 
       <div class="bg-pastel-50 rounded-lg p-6 border-l-4 border-pastel-500">
-        <div class="text-4xl text-pastel-600 mb-3">🚚</div>
         <h3 class="font-semibold text-pastel-900 mb-2">Entrega Rápida</h3>
         <p class="text-pastel-700 text-sm">
           Entrega prevista em até 24 horas. Frete grátis acima de R$ 100!
@@ -127,7 +122,6 @@
       </div>
 
       <div class="bg-pastel-50 rounded-lg p-6 border-l-4 border-pastel-500">
-        <div class="text-4xl text-pastel-600 mb-3">✅</div>
         <h3 class="font-semibold text-pastel-900 mb-2">Garantia</h3>
         <p class="text-pastel-700 text-sm">
           Seus medicamentos são 100% seguros. Satisfação garantida ou seu
@@ -142,13 +136,13 @@
         to="/"
         class="px-8 py-4 bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 text-white font-bold rounded-lg transition transform hover:scale-105 text-center flex items-center justify-center gap-2"
       >
-        🏪 Continuar Comprando
+        Continuar comprando
       </NuxtLink>
       <button
         @click="imprimirPedido"
         class="px-8 py-4 bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-bold rounded-lg transition text-center flex items-center justify-center gap-2"
       >
-        🖨️ Imprimir Pedido
+        Imprimir pedido
       </button>
     </div>
 
@@ -163,13 +157,13 @@
           href="tel:1800-FARMACIA"
           class="text-pastel-600 hover:text-pastel-700 font-semibold"
         >
-          ☎️ 1800-FARMACIA
+          1800-FARMACIA
         </a>
         <a
           href="mailto:contato@pillsparadise.com"
           class="text-pastel-600 hover:text-pastel-700 font-semibold"
         >
-          📧 contato@pillsparadise.com
+          contato@pillsparadise.com
         </a>
       </div>
     </div>

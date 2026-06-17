@@ -15,7 +15,7 @@
           @click="imprimirRelatorio"
           class="flex items-center gap-2 px-5 py-2 bg-pastel-500 hover:bg-pastel-600 text-white font-bold rounded-lg transition"
         >
-          🖨️ Imprimir
+          Imprimir
         </button>
       </div>
     </div>
@@ -32,7 +32,6 @@
       >
         <div>
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-4xl">💊</span>
             <div>
               <h1 class="text-2xl font-bold text-gray-900">Pills Paradise</h1>
               <p class="text-sm text-gray-500">Farmácia Online</p>
@@ -65,7 +64,7 @@
           <h2
             class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-3"
           >
-            👤 Dados do Cliente
+            Dados do cliente
           </h2>
           <p class="font-semibold text-gray-900">{{ pedido.cliente.nome }}</p>
           <p class="text-sm text-gray-600">{{ pedido.cliente.email }}</p>
@@ -77,7 +76,7 @@
           <h2
             class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-3"
           >
-            📍 Endereço de Entrega
+            Endereço de entrega
           </h2>
           <p class="font-semibold text-gray-900">
             {{ pedido.cliente.endereco }}, {{ pedido.cliente.numero }}
@@ -100,7 +99,7 @@
         <h2
           class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-3"
         >
-          🛒 Itens do Pedido
+          Itens do pedido
         </h2>
         <table class="w-full text-sm">
           <thead>
@@ -142,7 +141,7 @@
           <h2
             class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-3"
           >
-            💳 Forma de Pagamento
+            Forma de pagamento
           </h2>
           <p class="font-semibold text-gray-900 capitalize">
             {{ pagamentoLabel(pedido.cliente.pagamento) }}
@@ -154,7 +153,7 @@
           <h2
             class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-3"
           >
-            💰 Resumo Financeiro
+            Resumo financeiro
           </h2>
           <div class="flex justify-between text-sm text-gray-600">
             <span>Subtotal:</span>
@@ -180,12 +179,37 @@
         </div>
       </div>
 
+      <div
+        v-if="pedido.receitaStatus && pedido.receitaStatus !== 'nao_aplicavel'"
+        class="mb-8 rounded-lg border p-5"
+        :class="receitaStatusClass(pedido.receitaStatus)"
+      >
+        <h2 class="text-xs uppercase tracking-wide font-bold mb-3">
+          Validação da receita
+        </h2>
+        <p class="font-semibold">
+          Status: {{ receitaStatusLabel(pedido.receitaStatus) }}
+        </p>
+        <p class="mt-2 text-sm opacity-90">
+          {{ receitaStatusMensagem(pedido.receitaStatus) }}
+        </p>
+        <a
+          v-if="pedido.receitaArquivoUrl"
+          :href="pedido.receitaArquivoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 inline-block text-sm font-semibold underline underline-offset-2"
+        >
+          Abrir receita enviada
+        </a>
+      </div>
+
       <!-- Histórico de Status -->
       <div v-if="pedido.historicoStatus?.length" class="mb-8 no-print">
         <h2
           class="text-xs uppercase tracking-wide font-bold text-gray-500 mb-4"
         >
-          📋 Histórico de Status
+          Histórico de status
         </h2>
         <div class="space-y-2">
           <div
@@ -224,7 +248,6 @@
 
     <!-- Pedido não encontrado -->
     <div v-else class="text-center py-20">
-      <div class="text-6xl mb-4">😕</div>
       <h2 class="text-2xl font-bold text-gray-700 mb-2">
         Pedido não encontrado
       </h2>
@@ -292,13 +315,13 @@ const formatarDataHora = (iso: string) => {
 
 const statusLabel = (status: string) => {
   const map: Record<string, string> = {
-    confirmado: '✅ Confirmado',
-    processando: '⏳ Processando',
-    enviado: '🚚 Enviado',
-    entregue: '🎉 Entregue',
-    cancelado: '❌ Cancelado',
+    confirmado: 'Confirmado',
+    processando: 'Processando',
+    enviado: 'Enviado',
+    entregue: 'Entregue',
+    cancelado: 'Cancelado',
   }
-  return map[status] || status || '✅ Confirmado'
+  return map[status] || status || 'Confirmado'
 }
 
 const statusBadgeClass = (status: string) => {
@@ -314,11 +337,44 @@ const statusBadgeClass = (status: string) => {
 
 const pagamentoLabel = (pagamento: string) => {
   const map: Record<string, string> = {
-    credito: '💳 Cartão de Crédito',
-    debito: '🏦 Cartão de Débito',
-    pix: '💰 PIX',
+    credito: 'Cartão de Crédito',
+    debito: 'Cartão de Débito',
+    pix: 'PIX',
   }
   return map[pagamento] || pagamento || 'Não informado'
+}
+
+const receitaStatusLabel = (status: string) => {
+  const map: Record<string, string> = {
+    pendente: 'Pendente',
+    aprovada: 'Aprovada',
+    rejeitada: 'Rejeitada',
+  }
+
+  return map[status] || status || 'Pendente'
+}
+
+const receitaStatusMensagem = (status: string) => {
+  const map: Record<string, string> = {
+    pendente:
+      'A receita foi recebida e aguarda a análise do gerente responsável.',
+    aprovada:
+      'A receita foi aprovada pela gerência e o pedido pode seguir normalmente.',
+    rejeitada:
+      'A receita foi reprovada. Entre em contato com a farmácia para reenviar uma nova receita.',
+  }
+
+  return map[status] || ''
+}
+
+const receitaStatusClass = (status: string) => {
+  const map: Record<string, string> = {
+    pendente: 'border-amber-200 bg-amber-50 text-amber-900',
+    aprovada: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    rejeitada: 'border-red-200 bg-red-50 text-red-900',
+  }
+
+  return map[status] || 'border-gray-200 bg-gray-50 text-gray-900'
 }
 
 const imprimirRelatorio = () => {

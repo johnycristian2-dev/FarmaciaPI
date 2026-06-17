@@ -1,34 +1,34 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <section class="rounded-3xl border border-[#cfe1f0] bg-gradient-to-r from-[#0f2d4a] via-[#1a4d79] to-[#1f7ae0] text-white p-7 md:p-10 mb-8 pp-enter">
-      <p class="uppercase tracking-[0.2em] text-xs text-[#b4d8ff] mb-2">Checkout seguro</p>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Finalizar Compra</h1>
-      <p class="text-[#d2e8ff] max-w-2xl">
-        Revise endereco, pagamento e prazo de entrega para concluir seu pedido com seguranca.
-      </p>
-    </section>
+  <div class="checkout-page mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold text-pastel-900 mb-12 text-center">
+      Finalizar compra
+    </h1>
 
     <div
       v-if="carrinho.length > 0"
       class="grid grid-cols-1 lg:grid-cols-3 gap-8"
     >
+      <!-- Formulário -->
       <div class="lg:col-span-2 space-y-8">
-        <div class="pp-surface rounded-2xl p-6 md:p-7">
-          <h2 class="text-2xl font-bold text-[#12263a] mb-5 flex items-center gap-2">
-            🚚 Endereço de Entrega
+        <!-- Dados de Entrega -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h2
+            class="text-2xl font-bold text-pastel-900 mb-4 flex items-center gap-2"
+          >
+            Endereço de entrega
           </h2>
           <div class="space-y-4">
             <div
               v-if="enderecosSalvos.length"
-              class="bg-[#f6fbff] border border-[#d9e7f3] rounded-xl p-3"
+              class="bg-pastel-50 border border-pastel-200 rounded-lg p-3"
             >
-              <label class="block text-sm font-semibold text-[#36506a] mb-2"
+              <label class="block text-sm font-semibold text-pastel-800 mb-2"
                 >Usar endereço salvo</label
               >
               <div class="flex flex-col sm:flex-row gap-2">
                 <select
                   v-model="enderecoSelecionadoId"
-                  class="flex-1 px-3 py-2.5 rounded-xl border border-[#d9e7f3] bg-white text-[#12263a] pp-ring-focus"
+                  class="flex-1 px-3 py-2 rounded-lg border border-pastel-300 bg-white text-pastel-900"
                 >
                   <option value="">Selecione...</option>
                   <option
@@ -43,7 +43,7 @@
                   type="button"
                   @click="aplicarEnderecoSalvo"
                   :disabled="!enderecoSelecionadoId"
-                  class="px-4 py-2.5 bg-[#1f7ae0] hover:bg-[#125fba] disabled:opacity-50 text-white font-semibold rounded-xl"
+                  class="px-4 py-2 bg-pastel-500 hover:bg-pastel-600 disabled:opacity-50 text-white font-semibold rounded-lg"
                 >
                   Aplicar
                 </button>
@@ -55,21 +55,22 @@
                 v-model="formulario.nome"
                 type="text"
                 placeholder="Nome completo"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
               <input
                 v-model="formulario.email"
                 type="email"
                 placeholder="Email"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
             </div>
             <input
               v-model="formulario.telefone"
               type="tel"
               placeholder="Telefone"
-              class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+              class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
             />
+            <!-- CEP com busca automática -->
             <div>
               <div class="flex gap-2">
                 <input
@@ -79,19 +80,17 @@
                   maxlength="9"
                   @blur="buscarEnderecoPorCep"
                   :class="[
-                    'flex-1 px-4 py-3 bg-[#f6fbff] border rounded-xl pp-ring-focus transition text-[#12263a]',
-                    erroCep ? 'border-red-400' : 'border-[#d9e7f3]',
+                    'flex-1 px-4 py-3 bg-pastel-50 border-2 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900',
+                    erroCep ? 'border-red-400' : 'border-pastel-200',
                   ]"
                 />
                 <button
                   type="button"
                   @click="buscarEnderecoPorCep"
                   :disabled="buscandoCep"
-                  class="px-4 py-3 bg-[#1f7ae0] hover:bg-[#125fba] disabled:opacity-50 text-white font-bold rounded-xl transition flex items-center gap-1 whitespace-nowrap"
+                  class="px-4 py-3 bg-pastel-500 hover:bg-pastel-600 disabled:opacity-50 text-white font-bold rounded-lg transition flex items-center gap-1 whitespace-nowrap"
                 >
-                  <span :class="{ 'animate-spin': buscandoCep }">{{
-                    buscandoCep ? '⏳' : '🔍'
-                  }}</span>
+                  <span>{{ buscandoCep ? 'Buscando...' : 'Buscar' }}</span>
                   <span class="hidden sm:inline">Buscar CEP</span>
                 </button>
               </div>
@@ -103,20 +102,20 @@
               v-model="formulario.endereco"
               type="text"
               placeholder="Rua / Logradouro"
-              class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+              class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
             />
             <div class="grid grid-cols-2 gap-4">
               <input
                 v-model="formulario.numero"
                 type="text"
                 placeholder="Número"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
               <input
                 v-model="formulario.complemento"
                 type="text"
                 placeholder="Complemento"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -124,32 +123,32 @@
                 v-model="formulario.bairro"
                 type="text"
                 placeholder="Bairro"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
               <input
                 v-model="formulario.cidade"
                 type="text"
                 placeholder="Cidade"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
               <input
                 v-model="formulario.estado"
                 type="text"
                 placeholder="Estado"
-                class="w-full px-4 py-3 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl pp-ring-focus transition text-[#12263a]"
+                class="w-full px-4 py-3 bg-pastel-50 border-2 border-pastel-200 rounded-lg focus:outline-none focus:border-pastel-500 transition text-pastel-900"
               />
             </div>
 
             <div
-              class="bg-[#f6fbff] border border-[#d9e7f3] rounded-xl p-3 space-y-2"
+              class="bg-pastel-50 border border-pastel-200 rounded-lg p-3 space-y-2"
             >
-              <p class="text-sm font-semibold text-[#36506a]">
+              <p class="text-sm font-semibold text-pastel-800">
                 Salvar este endereço
               </p>
               <div class="flex flex-col sm:flex-row gap-2">
                 <select
                   v-model="rotuloEnderecoAtual"
-                  class="px-3 py-2.5 rounded-xl border border-[#d9e7f3] bg-white text-[#12263a] pp-ring-focus"
+                  class="px-3 py-2 rounded-lg border border-pastel-300 bg-white text-pastel-900"
                 >
                   <option value="Casa">Casa</option>
                   <option value="Trabalho">Trabalho</option>
@@ -157,7 +156,7 @@
                 <button
                   type="button"
                   @click="salvarEnderecoAtual"
-                  class="px-4 py-2.5 bg-[#deebf8] hover:bg-[#cfe1f3] text-[#193650] font-semibold rounded-xl"
+                  class="px-4 py-2 bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-semibold rounded-lg"
                 >
                   Salvar endereço
                 </button>
@@ -166,22 +165,25 @@
           </div>
         </div>
 
-        <div class="pp-surface rounded-2xl p-6 md:p-7">
-          <h2 class="text-2xl font-bold text-[#12263a] mb-5 flex items-center gap-2">
-            💳 Método de Pagamento
+        <!-- Método de Pagamento -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h2
+            class="text-2xl font-bold text-pastel-900 mb-4 flex items-center gap-2"
+          >
+            Método de pagamento
           </h2>
 
           <div
             v-if="pagamentosSalvos.length"
-            class="mb-4 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl p-3"
+            class="mb-4 bg-pastel-50 border border-pastel-200 rounded-lg p-3"
           >
-            <label class="block text-sm font-semibold text-[#36506a] mb-2"
+            <label class="block text-sm font-semibold text-pastel-800 mb-2"
               >Usar método salvo</label
             >
             <div class="flex flex-col sm:flex-row gap-2">
               <select
                 v-model="pagamentoSelecionadoId"
-                class="flex-1 px-3 py-2.5 rounded-xl border border-[#d9e7f3] bg-white text-[#12263a] pp-ring-focus"
+                class="flex-1 px-3 py-2 rounded-lg border border-pastel-300 bg-white text-pastel-900"
               >
                 <option value="">Selecione...</option>
                 <option
@@ -190,14 +192,14 @@
                   :value="item.id"
                 >
                   {{ item.nome }} - {{ item.descricao
-                  }}{{ item.favorito ? ' ⭐' : '' }}
+                  }}{{ item.favorito ? ' (favorito)' : '' }}
                 </option>
               </select>
               <button
                 type="button"
                 @click="aplicarPagamentoSalvo"
                 :disabled="!pagamentoSelecionadoId"
-                class="px-4 py-2.5 bg-[#1f7ae0] hover:bg-[#125fba] disabled:opacity-50 text-white font-semibold rounded-xl"
+                class="px-4 py-2 bg-pastel-500 hover:bg-pastel-600 disabled:opacity-50 text-white font-semibold rounded-lg"
               >
                 Aplicar
               </button>
@@ -206,9 +208,9 @@
 
           <div class="space-y-3">
             <label
-              class="flex items-center p-4 border border-[#d9e7f3] rounded-xl cursor-pointer hover:bg-[#f6fbff] transition"
+              class="flex items-center p-4 border-2 border-pastel-300 rounded-lg cursor-pointer hover:bg-pastel-50 transition"
               :class="{
-                'bg-[#e8f4ff] border-[#1f7ae0]':
+                'bg-pastel-100 border-pastel-500':
                   formulario.pagamento === 'credito',
               }"
             >
@@ -218,15 +220,14 @@
                 value="credito"
                 class="mr-3"
               />
-              💳
-              <span class="font-semibold text-[#193650]"
+              <span class="font-semibold text-pastel-900"
                 >Cartão de Crédito</span
               >
             </label>
             <label
-              class="flex items-center p-4 border border-[#d9e7f3] rounded-xl cursor-pointer hover:bg-[#f6fbff] transition"
+              class="flex items-center p-4 border-2 border-pastel-300 rounded-lg cursor-pointer hover:bg-pastel-50 transition"
               :class="{
-                'bg-[#e8f4ff] border-[#1f7ae0]':
+                'bg-pastel-100 border-pastel-500':
                   formulario.pagamento === 'debito',
               }"
             >
@@ -236,13 +237,14 @@
                 value="debito"
                 class="mr-3"
               />
-              🏦
-              <span class="font-semibold text-[#193650]">Débito</span>
+              <span class="font-semibold text-pastel-900"
+                >Cartão de Débito</span
+              >
             </label>
             <label
-              class="flex items-center p-4 border border-[#d9e7f3] rounded-xl cursor-pointer hover:bg-[#f6fbff] transition"
+              class="flex items-center p-4 border-2 border-pastel-300 rounded-lg cursor-pointer hover:bg-pastel-50 transition"
               :class="{
-                'bg-[#e8f4ff] border-[#1f7ae0]':
+                'bg-pastel-100 border-pastel-500':
                   formulario.pagamento === 'pix',
               }"
             >
@@ -252,15 +254,14 @@
                 value="pix"
                 class="mr-3"
               />
-              💰
-              <span class="font-semibold text-[#193650]">PIX</span>
+              <span class="font-semibold text-pastel-900">PIX</span>
             </label>
           </div>
 
           <div
-            class="mt-4 bg-[#f6fbff] border border-[#d9e7f3] rounded-xl p-3 space-y-2"
+            class="mt-4 bg-pastel-50 border border-pastel-200 rounded-lg p-3 space-y-2"
           >
-            <p class="text-sm font-semibold text-[#36506a]">
+            <p class="text-sm font-semibold text-pastel-800">
               Salvar pagamento favorito
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -268,20 +269,20 @@
                 v-model="novoPagamentoNome"
                 type="text"
                 placeholder="Ex: Cartao Nubank"
-                class="px-3 py-2.5 rounded-xl border border-[#d9e7f3] bg-white text-[#12263a] pp-ring-focus"
+                class="px-3 py-2 rounded-lg border border-pastel-300 bg-white text-pastel-900"
               />
               <input
                 v-model="novoPagamentoDescricao"
                 type="text"
                 placeholder="Ex: final 1234"
-                class="px-3 py-2.5 rounded-xl border border-[#d9e7f3] bg-white text-[#12263a] pp-ring-focus"
+                class="px-3 py-2 rounded-lg border border-pastel-300 bg-white text-pastel-900"
               />
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
                 @click="salvarPagamentoAtual"
-                class="px-4 py-2.5 bg-[#deebf8] hover:bg-[#cfe1f3] text-[#193650] font-semibold rounded-xl"
+                class="px-4 py-2 bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-semibold rounded-lg"
               >
                 Salvar método
               </button>
@@ -289,7 +290,7 @@
                 v-if="pagamentoSelecionadoId"
                 type="button"
                 @click="definirFavorito"
-                class="px-4 py-2.5 bg-[#ffe8b3] hover:bg-[#ffdd90] text-[#6b4f1f] font-semibold rounded-xl"
+                class="px-4 py-2 bg-yellow-200 hover:bg-yellow-300 text-yellow-900 font-semibold rounded-lg"
               >
                 Marcar favorito
               </button>
@@ -297,14 +298,83 @@
           </div>
         </div>
 
-        <div class="pp-surface rounded-2xl p-6">
+        <div
+          v-if="carrinhoTemControlado"
+          class="bg-white rounded-xl shadow-md p-6 space-y-4"
+        >
+          <h2
+            class="text-2xl font-bold text-pastel-900 mb-2 flex items-center gap-2"
+          >
+            Receita médica
+          </h2>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p class="text-sm font-semibold text-amber-900">
+              Este pedido possui medicamentos controlados.
+            </p>
+            <p class="mt-1 text-sm text-amber-800">
+              Envie a receita para validar os itens abaixo antes da separação:
+            </p>
+            <ul class="mt-3 space-y-1 text-sm text-amber-900">
+              <li
+                v-for="item in medicamentosControlados"
+                :key="`receita-${item.id}`"
+              >
+                {{ item.nome }} x{{ item.quantidade }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <label
+              class="inline-flex cursor-pointer items-center justify-center rounded-lg bg-pastel-600 px-4 py-3 font-semibold text-white hover:bg-pastel-700"
+            >
+              {{
+                enviandoReceita
+                  ? 'Enviando...'
+                  : receitaUploadUrl
+                    ? 'Trocar receita'
+                    : 'Selecionar receita'
+              }}
+              <input
+                type="file"
+                accept="image/*,.pdf,application/pdf"
+                class="hidden"
+                :disabled="enviandoReceita"
+                @change="selecionarReceitaMedica"
+              />
+            </label>
+
+            <span v-if="receitaNomeArquivo" class="text-sm text-pastel-700">
+              {{ receitaNomeArquivo }}
+            </span>
+          </div>
+
+          <div
+            v-if="receitaUploadUrl"
+            class="flex flex-col gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"
+          >
+            <span>Receita anexada com sucesso.</span>
+            <a
+              :href="receitaUploadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-emerald-700 underline"
+            >
+              Visualizar anexo
+            </a>
+          </div>
+        </div>
+
+        <!-- Informações adicionais -->
+        <div class="bg-pastel-50 p-6 rounded-xl border-l-4 border-pastel-500">
           <label class="flex items-center gap-3 cursor-pointer">
             <input
               v-model="formulario.termos"
               type="checkbox"
               class="w-5 h-5"
             />
-            <span class="text-[#36506a]">
+            <span class="text-pastel-800">
               Concordo com os termos e condições de entrega e política de
               privacidade
             </span>
@@ -312,47 +382,53 @@
         </div>
       </div>
 
+      <!-- Resumo do Pedido -->
       <div class="lg:col-span-1">
-        <div class="pp-surface rounded-2xl p-6 sticky top-24 space-y-6">
-          <h2 class="text-2xl font-bold text-[#12263a]">Resumo</h2>
+        <div class="bg-white rounded-xl shadow-md p-6 sticky top-20 space-y-6">
+          <h2 class="text-2xl font-bold text-pastel-900">Resumo</h2>
 
+          <!-- Items -->
           <div class="space-y-3 max-h-64 overflow-y-auto">
             <div
-              v-for="item in carrinho"
+              v-for="item in itensCheckout"
               :key="item.id"
-              class="flex justify-between items-start pb-3 border-b border-[#e5edf5]"
+              class="flex justify-between items-start pb-3 border-b border-pastel-200"
             >
               <div>
-                <p class="font-semibold text-[#193650]">{{ item.nome }}</p>
-                <p class="text-sm text-[#5d738b]">{{ item.quantidade }}x</p>
-                <p class="text-xs text-[#7d93a9]">
+                <p class="font-semibold text-pastel-900">{{ item.nome }}</p>
+                <p class="text-sm text-pastel-600">{{ item.quantidade }}x</p>
+                <p v-if="item.exigeReceita" class="text-xs text-amber-700">
+                  Receita obrigatória
+                </p>
+                <p class="text-xs text-pastel-500">
                   Frete: {{ formatarMoeda(item.frete * item.quantidade) }}
                 </p>
               </div>
-              <p class="font-semibold text-[#1f7ae0]">
+              <p class="font-semibold text-pastel-600">
                 {{ formatarMoeda(item.preco * item.quantidade) }}
               </p>
             </div>
           </div>
 
-          <div class="bg-[#f6fbff] p-4 rounded-xl border border-[#d9e7f3] space-y-2">
-            <div class="flex justify-between text-[#193650]">
+          <!-- Totais -->
+          <div class="bg-pastel-50 p-4 rounded-lg space-y-2">
+            <div class="flex justify-between text-pastel-800">
               <span>Subtotal:</span>
               <span>{{ formatarMoeda(total) }}</span>
             </div>
-            <div class="flex justify-between text-[#5d738b] text-sm">
+            <div class="flex justify-between text-pastel-700 text-sm">
               <span>Fator regional ({{ estadoFrete || 'N/I' }}):</span>
               <span>{{ multiplicadorFrete.toFixed(2) }}x</span>
             </div>
-            <div class="flex justify-between text-[#193650]">
+            <div class="flex justify-between text-pastel-800">
               <span>Frete:</span>
               <span>{{ formatarMoeda(frete) }}</span>
             </div>
-            <div class="flex justify-between text-[#5d738b] text-sm">
+            <div class="flex justify-between text-pastel-700 text-sm">
               <span>Previsão:</span>
               <span>{{ previsaoEntregaTexto }}</span>
             </div>
-            <div class="flex justify-between text-[#193650]">
+            <div class="flex justify-between text-pastel-800">
               <span v-if="desconto > 0">Desconto:</span>
               <span v-if="desconto > 0" class="text-green-600"
                 >-{{ formatarMoeda(desconto) }}</span
@@ -360,32 +436,35 @@
             </div>
           </div>
 
-          <div class="bg-gradient-to-r from-[#0f2d4a] to-[#1f7ae0] text-white p-4 rounded-xl">
-            <p class="text-sm mb-1 text-[#cfe7ff]">Valor Total</p>
+          <!-- Total Final -->
+          <div
+            class="bg-gradient-to-r from-pastel-500 to-pastel-600 text-white p-4 rounded-lg"
+          >
+            <p class="text-sm mb-1">Valor Total</p>
             <p class="text-3xl font-bold">{{ formatarMoeda(totalFinal) }}</p>
           </div>
 
+          <!-- Botão de Finalizar -->
           <button
             v-if="formulario.termos"
             @click="finalizarCompra"
             :disabled="processando"
-            class="w-full bg-[#00a67e] hover:bg-[#008f6c] disabled:opacity-50 text-white font-bold py-4 rounded-xl transition flex items-center justify-center gap-2"
+            class="w-full bg-gradient-to-r from-pastel-500 to-pastel-600 hover:from-pastel-600 hover:to-pastel-700 disabled:opacity-50 text-white font-bold py-4 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-2"
           >
-            <span v-if="!processando" class="text-xl">✅</span>
-            <span v-else class="text-xl animate-spin">⏳</span>
             {{ processando ? 'Processando...' : 'Finalizar Compra' }}
           </button>
           <button
             v-else
             disabled
-            class="w-full bg-[#e7edf4] text-[#7890a7] font-bold py-4 rounded-xl cursor-not-allowed"
+            class="w-full bg-gray-300 text-gray-500 font-bold py-4 rounded-lg cursor-not-allowed"
           >
             Aceite os termos para continuar
           </button>
 
+          <!-- Voltar -->
           <NuxtLink
             to="/"
-            class="block w-full bg-[#deebf8] hover:bg-[#cfe1f3] text-[#193650] font-bold py-3 rounded-xl transition text-center"
+            class="w-full bg-pastel-200 hover:bg-pastel-300 text-pastel-900 font-bold py-3 rounded-lg transition text-center"
           >
             Continuar Comprando
           </NuxtLink>
@@ -393,17 +472,17 @@
       </div>
     </div>
 
-    <div v-else class="pp-surface rounded-2xl text-center py-16 px-5">
-      <div class="text-8xl text-[#9db5ca] mx-auto mb-4">🛒</div>
-      <h2 class="text-3xl font-bold text-[#193650] mb-4">
+    <!-- Carrinho vazio -->
+    <div v-else class="text-center py-16">
+      <h2 class="text-3xl font-bold text-pastel-700 mb-4">
         Seu carrinho está vazio
       </h2>
-      <p class="text-[#5d738b] mb-8 text-lg">
+      <p class="text-pastel-600 mb-8 text-lg">
         Adicione medicamentos ao carrinho para fazer uma compra.
       </p>
       <NuxtLink
         to="/"
-        class="inline-block bg-[#1f7ae0] text-white font-bold py-3 px-8 rounded-xl hover:bg-[#125fba] transition"
+        class="inline-block bg-gradient-to-r from-pastel-500 to-pastel-600 text-white font-bold py-3 px-8 rounded-lg hover:from-pastel-600 hover:to-pastel-700 transition"
       >
         Explorar Catálogo
       </NuxtLink>
@@ -415,11 +494,13 @@
 import { useCarrinho } from '~/composables/useCarrinho'
 import { useViaCep } from '~/composables/useViaCep'
 import { useAuth } from '~/composables/useAuth'
+import { useProdutos } from '~/composables/useProdutos'
 import { formatarMoeda } from '~/utils/formatters'
 
 const { carrinho, total, freteTotal, limparCarrinho } = useCarrinho()
 const { buscarCep, buscandoCep, erroCep } = useViaCep()
 const { usuario } = useAuth()
+const { produtos, carregarProdutos } = useProdutos()
 const router = useRouter()
 
 type TipoPagamento = 'credito' | 'debito' | 'pix'
@@ -470,6 +551,9 @@ const pagamentosSalvos = ref<PagamentoSalvo[]>([])
 const pagamentoSelecionadoId = ref('')
 const novoPagamentoNome = ref('')
 const novoPagamentoDescricao = ref('')
+const enviandoReceita = ref(false)
+const receitaUploadUrl = ref('')
+const receitaNomeArquivo = ref('')
 
 const salvarNoStorage = <T,>(chave: string, dados: T) => {
   if (typeof window === 'undefined') return
@@ -488,7 +572,9 @@ const carregarDoStorage = <T,>(chave: string, fallback: T): T => {
 }
 
 // Pré-preencher com dados do usuário logado
-onMounted(() => {
+onMounted(async () => {
+  await carregarProdutos({ force: true })
+
   enderecosSalvos.value = carregarDoStorage(CHAVE_ENDERECOS, [])
   pagamentosSalvos.value = carregarDoStorage(CHAVE_PAGAMENTOS, [])
 
@@ -504,6 +590,27 @@ onMounted(() => {
     formulario.value.telefone = usuario.value.telefone || ''
   }
 })
+
+const itensCheckout = computed(() =>
+  carrinho.value.map((item) => {
+    const produtoAtual = produtos.value.find(
+      (produto) => produto.id === item.id,
+    )
+
+    return {
+      ...item,
+      exigeReceita: Boolean(produtoAtual?.exigeReceita ?? item.exigeReceita),
+    }
+  }),
+)
+
+const medicamentosControlados = computed(() =>
+  itensCheckout.value.filter((item) => item.exigeReceita),
+)
+
+const carrinhoTemControlado = computed(
+  () => medicamentosControlados.value.length > 0,
+)
 
 // Máscara de CEP: 00000-000
 watch(
@@ -612,6 +719,37 @@ const definirFavorito = () => {
   salvarNoStorage(CHAVE_PAGAMENTOS, pagamentosSalvos.value)
 }
 
+const uploadReceitaMedica = async (file: File) => {
+  const body = new FormData()
+  body.append('receita', file)
+
+  return await $fetch<{ url: string; filename: string }>(
+    '/api/uploads/receita-medica',
+    {
+      method: 'POST',
+      body,
+    },
+  )
+}
+
+const selecionarReceitaMedica = async (event: Event) => {
+  const target = event.target as HTMLInputElement | null
+  const file = target?.files?.[0]
+  if (!file) return
+
+  enviandoReceita.value = true
+  try {
+    const resposta = await uploadReceitaMedica(file)
+    receitaUploadUrl.value = resposta.url
+    receitaNomeArquivo.value = resposta.filename || file.name
+  } catch (error: any) {
+    alert(error?.data?.message || 'Erro ao enviar a receita médica.')
+  } finally {
+    enviandoReceita.value = false
+    if (target) target.value = ''
+  }
+}
+
 const processando = ref(false)
 const desconto = ref(0)
 
@@ -692,6 +830,11 @@ const previsaoEntregaTexto = computed(() => {
 })
 
 const finalizarCompra = async () => {
+  if (!usuario.value?.id) {
+    alert('Faça login para concluir a compra.')
+    return
+  }
+
   if (!formulario.value.termos) {
     alert('Por favor, aceite os termos e condições')
     return
@@ -706,6 +849,11 @@ const finalizarCompra = async () => {
     return
   }
 
+  if (carrinhoTemControlado.value && !receitaUploadUrl.value) {
+    alert('Envie a receita médica para os medicamentos controlados.')
+    return
+  }
+
   processando.value = true
   try {
     const pedido = (await $fetch('/api/pedidos', {
@@ -713,16 +861,24 @@ const finalizarCompra = async () => {
       body: {
         usuarioId: usuario.value?.id,
         cliente: formulario.value,
-        itens: carrinho.value,
+        itens: itensCheckout.value,
         subtotal: total.value,
         frete: frete.value,
         desconto: desconto.value,
         total: totalFinal.value,
+        receita: carrinhoTemControlado.value
+          ? {
+              arquivoUrl: receitaUploadUrl.value,
+              nomeArquivo: receitaNomeArquivo.value,
+            }
+          : null,
       },
     })) as any
 
     limparCarrinho()
     await router.push(`/compra-confirmada?id=${pedido.id}`)
+  } catch (error: any) {
+    alert(error?.data?.message || 'Erro ao finalizar a compra.')
   } finally {
     processando.value = false
   }
@@ -731,3 +887,65 @@ const finalizarCompra = async () => {
 // Auto-aplicar desconto se estiver logado ou tiver cupom
 // (onMounted já definido acima para pré-preencher o formulário)
 </script>
+
+<style scoped>
+.checkout-page {
+  animation: revealCheckout 0.55s ease both;
+}
+
+.checkout-page :deep(.bg-white) {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 50px -34px rgba(15, 23, 42, 0.3);
+}
+
+.checkout-page :deep(.bg-pastel-50),
+.checkout-page :deep(.bg-pastel-100),
+.checkout-page :deep(.bg-pastel-200) {
+  background-color: #f4f8f5 !important;
+}
+
+.checkout-page :deep(.text-pastel-900) {
+  color: #111827 !important;
+}
+
+.checkout-page :deep(.text-pastel-800),
+.checkout-page :deep(.text-pastel-700),
+.checkout-page :deep(.text-pastel-600) {
+  color: #334155 !important;
+}
+
+.checkout-page :deep(input),
+.checkout-page :deep(select),
+.checkout-page :deep(textarea) {
+  border-radius: 0.8rem;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+.checkout-page :deep(input:focus),
+.checkout-page :deep(select:focus),
+.checkout-page :deep(textarea:focus) {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+}
+
+.checkout-page :deep(.from-pastel-500),
+.checkout-page :deep(.from-pastel-600) {
+  --tw-gradient-from: #047857 var(--tw-gradient-from-position) !important;
+}
+
+.checkout-page :deep(.to-pastel-600),
+.checkout-page :deep(.to-pastel-700) {
+  --tw-gradient-to: #065f46 var(--tw-gradient-to-position) !important;
+}
+
+@keyframes revealCheckout {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
