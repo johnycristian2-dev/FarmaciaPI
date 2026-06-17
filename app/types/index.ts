@@ -17,6 +17,8 @@ export interface Produto {
   estoque: number
   rating: number
   recomendacoes: number
+  ativo?: boolean
+  exigeReceita?: boolean
 }
 
 // Item no Carrinho
@@ -57,6 +59,10 @@ export interface Pedido {
   metodoPagamento: 'credito' | 'debito' | 'pix'
   status: 'confirmado' | 'processando' | 'enviado' | 'entregue' | 'cancelado'
   codigoRastreamento?: string
+  receitaArquivoUrl?: string | null
+  receitaStatus?: 'nao_aplicavel' | 'pendente' | 'aprovada' | 'rejeitada'
+  receitaEnviadaEm?: string | null
+  receitaValidadaEm?: string | null
 }
 
 // Estado de Filtro
@@ -94,7 +100,7 @@ export interface Usuario {
   id: number
   nome: string
   email: string
-  role?: 'CLIENTE' | 'GERENTE'
+  role?: 'CLIENTE' | 'GERENTE' | 'ADMIN'
   telefone: string
   dataCadastro: string
   enderecoPrincipal?: Cliente

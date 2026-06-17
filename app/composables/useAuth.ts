@@ -7,11 +7,12 @@ export const useAuth = () => {
     return null
   })
   const estaAutenticado = computed(() => !!usuario.value)
+  const role = computed(() =>
+    String(usuario.value?.role || 'CLIENTE').toUpperCase(),
+  )
+  const isAdmin = computed(() => role.value === 'ADMIN')
   const isGerente = computed(
-    () =>
-      !!usuario.value &&
-      usuario.value.email === 'johnycristian2@gmail.com' &&
-      (usuario.value.role === 'GERENTE' || !usuario.value.role),
+    () => !!usuario.value && ['GERENTE', 'ADMIN'].includes(role.value),
   )
 
   const salvarSessao = (user: any) => {
@@ -76,6 +77,7 @@ export const useAuth = () => {
   return {
     usuario: readonly(usuario),
     estaAutenticado,
+    isAdmin,
     isGerente,
     registrar,
     login,

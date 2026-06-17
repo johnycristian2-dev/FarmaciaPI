@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs'
 import { prisma } from '../../utils/prisma'
-import { MANAGER_EMAIL } from '../../utils/managerAuth'
+import { isReservedAuthEmail, USER_ROLES } from '../../utils/managerAuth'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -16,10 +16,10 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  if (emailNormalizado === MANAGER_EMAIL) {
+  if (isReservedAuthEmail(emailNormalizado)) {
     throw createError({
       statusCode: 403,
-      message: 'Este email é reservado para o perfil de gerente.',
+      message: 'Este email é reservado para um perfil administrativo.',
     })
   }
 
@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
         email: emailNormalizado,
         senha: senhaHash,
         telefone: telefone || null,
-        role: 'CLIENTE',
+        role: USER_ROLES.CLIENTE,
       },
     })
   } catch {

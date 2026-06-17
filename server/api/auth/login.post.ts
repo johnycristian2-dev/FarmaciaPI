@@ -1,45 +1,9 @@
 import bcrypt from 'bcryptjs'
 import { prisma } from '../../utils/prisma'
-import { MANAGER_EMAIL } from '../../utils/managerAuth'
-
-const MANAGER_NAME = 'Johny'
-const MANAGER_PASSWORD = '123johny'
-
-const garantirContaGerente = async () => {
-  const senhaHash = await bcrypt.hash(MANAGER_PASSWORD, 10)
-  const dadosComRole = {
-    name: MANAGER_NAME,
-    senha: senhaHash,
-    role: 'GERENTE',
-  } as any
-
-  try {
-    await prisma.usuario.upsert({
-      where: { email: MANAGER_EMAIL },
-      update: dadosComRole,
-      create: {
-        email: MANAGER_EMAIL,
-        ...(dadosComRole as any),
-      },
-    })
-  } catch {
-    await prisma.usuario.upsert({
-      where: { email: MANAGER_EMAIL },
-      update: {
-        name: MANAGER_NAME,
-        senha: senhaHash,
-      },
-      create: {
-        name: MANAGER_NAME,
-        email: MANAGER_EMAIL,
-        senha: senhaHash,
-      },
-    })
-  }
-}
+import { ensurePrivilegedAccounts } from '../../utils/managerAuth'
 
 export default defineEventHandler(async (event) => {
-  await garantirContaGerente()
+  await ensurePrivilegedAccounts()
 
   const body = await readBody(event)
   const { email, senha } = body
